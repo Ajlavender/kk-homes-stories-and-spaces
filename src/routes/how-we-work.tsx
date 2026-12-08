@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ClosingInvite, PageHero, Photo, Reveal, TextLink } from "@/components/site/primitives";
+import { WorkTimelapse } from "@/components/site/WorkTimelapse";
 import { images } from "@/content/images";
 import { seo } from "@/lib/seo";
 
@@ -106,6 +107,10 @@ function HowWeWork() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="theme-charcoal section-y" aria-labelledby="hww-timelapse">
+        <WorkTimelapse id="hww-timelapse" className="shell" />
       </section>
 
       {/* Signature feature */}

@@ -13,6 +13,8 @@ import teamOffice from "@/assets/team-office.webp.asset.json";
 import cmhaCheque from "@/assets/cmha-cheque-2026.webp.asset.json";
 import caringCupboard from "@/assets/caring-cupboard.webp.asset.json";
 import golfPoster from "@/assets/golf-fore-2026-poster.webp.asset.json";
+import landscapingPoster from "@/assets/landscaping-timelapse-poster.webp.asset.json";
+import landscapingVideo from "@/assets/landscaping-timelapse.mp4.asset.json";
 import golfVideo from "@/assets/golf-fore-mental-health-2026.mp4.asset.json";
 
 export type SiteImage = { src: string; width: number; height: number; alt: string };
@@ -115,5 +117,15 @@ export const videos = {
     description:
       "A 33-second silent recap of the 2026 Golf Fore Mental Health tournament: golfers arriving and playing, the dinner afterwards, and an on-screen total that counts up to $85,000 for CMHA Thames Valley Addiction and Mental Health Services, ending on a thank-you.",
     sourceUrl: "https://www.facebook.com/share/v/1CstHBgrjz/",
+  },
+  landscaping: {
+    src: landscapingVideo.url,
+    poster: landscapingPoster.url,
+    width: 540,
+    height: 960,
+    title: "Timelapse: clearing a client’s front walkways",
+    description:
+      "A 53-second silent timelapse filmed outside a client’s home in Strathroy. Team members in K&K shirts use shovels to cut back the grass that has grown over two flagstone walkways, lift the sod into paper yard-waste bags and sweep the stone clean. It ends on the finished paths leading up to the house.",
+    sourceUrl: "https://www.facebook.com/share/r/1EJqxie3N1/",
   },
 } as const;
