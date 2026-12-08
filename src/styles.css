@@ -364,6 +364,126 @@
     animation-range: 0 100vh;
   }
 }
+/* The home page opening tears away like a printed page. On large screens it
+   holds still while a torn edge climbs with the scroll (--tear runs 0 to 1,
+   set by TearAway) and the next section waits underneath; on small screens it
+   (or when TearAway marks it data-flat because the opening is taller than
+   the screen) it simply ends in the torn edge. Without the media query below it is a plain
+   pair of sections, which is what reduced motion gets. */
+:root {
+  --tear-sheet-edge: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0H1000L1000 53.7L991 57.3L980 61.4L974 64.1L964 65.0L959 63.8L946 62.8L943 60.5L939 58.6L932 55.9L923 59.0L911 62.3L898 61.1L893 65.1L881 63.9L871 60.9L866 61.9L860 60.7L849 60.1L837 61.0L832 59.4L828 58.9L816 57.1L807 56.4L799 52.1L787 46.3L779 47.2L772 50.2L763 52.2L758 55.9L749 57.7L745 56.6L742 55.3L736 54.0L729 51.9L719 51.1L713 48.2L708 48.6L695 49.4L691 52.1L682 48.3L670 47.5L663 42.6L658 39.2L646 37.2L640 34.1L629 34.0L616 33.2L611 29.7L605 32.8L598 28.6L594 28.7L585 30.1L580 32.4L570 31.5L565 29.4L558 31.2L549 33.2L544 32.9L533 32.1L530 32.2L526 32.9L520 31.5L516 31.9L505 34.5L493 32.5L486 32.5L483 32.1L477 30.1L466 27.6L457 28.3L453 29.7L446 29.5L433 32.8L426 32.8L414 32.1L408 30.4L405 29.4L394 32.1L381 30.5L375 32.1L363 29.1L356 30.6L345 32.5L342 29.4L336 29.6L330 31.8L324 30.5L314 30.6L303 34.7L290 40.1L277 38.0L271 36.5L264 35.9L254 31.9L246 31.7L237 30.0L228 25.3L217 25.7L210 21.3L202 22.9L199 20.4L193 19.8L188 19.4L185 17.1L176 17.3L173 17.8L169 18.3L160 17.4L150 15.8L137 17.9L124 16.5L121 15.3L111 15.6L100 14.9L96 15.7L90 14.7L86 12.5L75 13.5L66 13.6L58 13.2L53 12.2L44 15.4L36 15.1L28 15.6L16 19.5L8 22.6L0 22.7Z%22/%3E%3C/svg%3E");
+  --tear-rim-edge: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 100%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0H1000L1000 61.3L991 63.3L980 68.4L974 70.8L964 70.0L959 71.7L946 71.0L943 69.2L939 67.4L932 64.8L923 69.4L911 69.0L898 72.7L893 72.9L881 68.8L871 68.4L866 70.6L860 70.4L849 69.1L837 68.6L832 66.2L828 66.8L816 65.2L807 65.3L799 59.5L787 53.3L779 53.6L772 57.0L763 59.9L758 62.3L749 64.5L745 62.5L742 60.5L736 63.4L729 62.2L719 60.9L713 56.3L708 56.1L695 58.6L691 59.1L682 54.5L670 56.6L663 48.8L658 46.6L646 43.3L640 41.2L629 43.6L616 39.5L611 34.7L605 42.1L598 38.9L594 35.3L585 39.2L580 40.8L570 40.1L565 38.3L558 39.4L549 42.8L544 39.7L533 41.7L530 42.2L526 44.3L520 41.4L516 41.3L505 41.4L493 37.6L486 38.5L483 39.9L477 38.1L466 34.9L457 34.7L453 36.1L446 34.6L433 38.0L426 39.2L414 38.6L408 40.1L405 37.4L394 41.9L381 37.6L375 38.7L363 36.3L356 38.1L345 40.6L342 37.0L336 40.1L330 40.1L324 41.6L314 38.5L303 40.8L290 45.3L277 46.4L271 46.3L264 44.4L254 37.9L246 36.8L237 38.4L228 34.6L217 37.5L210 33.2L202 33.0L199 30.9L193 28.5L188 30.0L185 26.9L176 27.1L173 28.3L169 26.5L160 23.8L150 25.9L137 22.3L124 24.7L121 23.1L111 23.1L100 20.9L96 23.2L90 22.4L86 22.2L75 23.5L66 21.1L58 22.7L53 21.3L44 22.2L36 21.0L28 24.1L16 28.0L8 29.0L0 30.4Z%22/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tear {
+    --tear: 0;
+    --tear-h: 3.25rem;
+    position: relative;
+  }
+  .tear-top {
+    position: relative;
+    z-index: 2;
+  }
+  .tear-sheet {
+    position: relative;
+    padding-bottom: calc(var(--tear-h) * 0.55);
+    background-color: var(--obsidian);
+    mask-image: linear-gradient(#000, #000), var(--tear-sheet-edge);
+    mask-repeat: no-repeat;
+    mask-size: 100% calc(100% - var(--tear-h) + 1px), 100% var(--tear-h);
+    mask-position: 0 0, 0 100%;
+  }
+  .tear-rim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: var(--tear-h);
+    filter: drop-shadow(0 0.5rem 0.6rem oklch(0.155 0.004 300 / 38%));
+    pointer-events: none;
+  }
+  .tear-rim > span {
+    display: block;
+    height: 100%;
+    background-color: var(--paper);
+    mask-image: var(--tear-rim-edge);
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+  }
+  .tear-under-track {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--tear-h) * -1);
+  }
+  .tear-under {
+    padding-top: calc(var(--tear-h) * 0.75);
+  }
+  .tear-hold {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) {
+  .tear:not([data-flat]) {
+    --tear-h: clamp(6rem, 9vw, 10rem);
+    --tear-run: 80svh;
+    /* Where the torn edge sits, measured from the top of the screen. */
+    --tear-y: calc((1 - var(--tear)) * (100svh + var(--tear-h)) - var(--tear-h));
+  }
+  .tear:not([data-flat]) .tear-top-track {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 2;
+    height: calc(100svh + var(--tear-run));
+    pointer-events: none;
+  }
+  .tear:not([data-flat]) .tear-top {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    pointer-events: auto;
+  }
+  .tear:not([data-flat])[data-torn] .tear-top {
+    visibility: hidden;
+  }
+  .tear:not([data-flat]) .tear-sheet {
+    height: 100%;
+    padding-bottom: 0;
+    mask-size: 100% max(0px, calc(var(--tear-y) + 1px)), 100% var(--tear-h);
+    mask-position: 0 0, 0 var(--tear-y);
+  }
+  /* The page lifts and dims a little as it comes away. */
+  .tear:not([data-flat]) .tear-sheet > * {
+    transform: translate3d(0, calc(var(--tear) * -7svh), 0);
+  }
+  .tear:not([data-flat]) .tear-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--obsidian);
+    opacity: calc(var(--tear) * 0.4);
+    pointer-events: none;
+  }
+  .tear:not([data-flat]) .tear-rim {
+    inset: 0 0 auto 0;
+    transform: translate3d(0, var(--tear-y), 0);
+  }
+  .tear:not([data-flat]) .tear-under-track {
+    margin-top: 0;
+  }
+  .tear:not([data-flat]) .tear-under {
+    position: sticky;
+    top: 0;
+    padding-top: 0;
+  }
+  /* What is underneath settles into place as it is uncovered. */
+  .tear:not([data-flat]) .tear-under > * > * {
+    transform: translate3d(0, calc((1 - var(--tear)) * 5svh), 0);
+  }
+  .tear:not([data-flat]) .tear-hold {
+    display: block;
+    height: var(--tear-run);
+  }
+}
+
 @keyframes menu-item {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }

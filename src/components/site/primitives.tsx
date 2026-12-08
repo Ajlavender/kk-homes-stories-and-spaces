@@ -65,6 +65,71 @@ export function Reveal({
 }
 
 /**
+ * The home page opening: `top` is a printed page that tears away to uncover
+ * `under`. On large screens `top` holds still while the torn edge follows the
+ * scroll; the CSS decides when that applies, so this only reports how far the
+ * tear has travelled. Both parts are ordinary sections in reading order.
+ */
+export function TearAway({
+  top,
+  under,
+  underClassName,
+}: {
+  top: ReactNode;
+  under: ReactNode;
+  underClassName?: string;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const hold = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    const spacer = hold.current;
+    if (!el || !spacer) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // Only hold the opening still if all of it fits on the screen.
+      const page = el.querySelector<HTMLElement>(".tear-sheet > *");
+      el.toggleAttribute("data-flat", !!page && page.scrollHeight > window.innerHeight + 2);
+      // The spacer only has height where the pinned tear is in use.
+      const run = spacer.offsetHeight;
+      const progress = run ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / run)) : 0;
+      el.style.setProperty("--tear", progress.toFixed(4));
+      el.toggleAttribute("data-torn", progress >= 1);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="tear">
+      <div className="tear-top-track">
+        <div className="tear-top">
+          <div aria-hidden="true" className="tear-rim">
+            <span />
+          </div>
+          <div className="tear-sheet">{top}</div>
+        </div>
+      </div>
+      <div className="tear-under-track">
+        <div className={cn("tear-under", underClassName)}>{under}</div>
+        <div ref={hold} aria-hidden="true" className="tear-hold" />
+      </div>
+    </div>
+  );
+}
+
+/**
  * Counts up once to an approved figure when it scrolls into view. The exact
  * approved text is what the page ships with, what it ends on and what screen
  * readers hear.

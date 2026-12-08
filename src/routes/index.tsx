@@ -9,6 +9,7 @@ import {
   Photo,
   Reveal,
   SectionHeader,
+  TearAway,
   TextAnchor,
   TextLink,
 } from "@/components/site/primitives";
@@ -46,9 +47,18 @@ const workLines = [
 
 // Approved figures only; each comes from src/content/site.ts.
 const communityFigures = [
-  { value: impact.cmhaTotal.value, label: "Raised with our community for local Canadian Mental Health Association initiatives." },
-  { value: impact.golf2026.value, label: "Raised at the 2026 Golf Fore Mental Health tournament for CMHA Thames Valley." },
-  { value: impact.anthem.value, label: "Raised for CMHA by singing the national anthem live at an NPHL hockey game." },
+  {
+    value: impact.cmhaTotal.value,
+    label: "Raised with our community for local Canadian Mental Health Association initiatives.",
+  },
+  {
+    value: impact.golf2026.value,
+    label: "Raised at the 2026 Golf Fore Mental Health tournament for CMHA Thames Valley.",
+  },
+  {
+    value: impact.anthem.value,
+    label: "Raised for CMHA by singing the national anthem live at an NPHL hockey game.",
+  },
   { value: impact.caringCupboard.value, label: "For the Caring Cupboard, November 2026." },
 ];
 
@@ -78,74 +88,101 @@ function Home() {
 
   return (
     <>
-      {/* 01 — Opening */}
-      <section className="theme-dark relative overflow-hidden lg:min-h-[100svh]">
-        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
-          <Photo
-            image={images.shovels}
-            priority
-            className="hero-drift aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
-            imgClassName="object-[50%_30%]"
-            sizes="(min-width: 1024px) 56vw, 100vw"
-          />
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-obsidian/80 to-transparent" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-obsidian to-transparent lg:hidden" />
-          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian to-transparent lg:block" />
-        </div>
+      {/* 01 — Opening, which tears away to uncover 02 — Introduction */}
+      <TearAway
+        underClassName="theme-light"
+        top={
+          <section className="theme-dark relative overflow-hidden lg:min-h-[100svh]">
+            <div className="relative overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
+              <Photo
+                image={images.shovels}
+                priority
+                className="hero-drift aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
+                imgClassName="object-[50%_30%]"
+                sizes="(min-width: 1024px) 56vw, 100vw"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-obsidian/80 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-obsidian to-transparent lg:hidden"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian to-transparent lg:block"
+              />
+            </div>
 
-        <div className="shell relative -mt-24 pb-16 sm:-mt-32 lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-end lg:pb-24 lg:pt-40">
-          <div className="lg:w-[58%]">
-            <p className="eyebrow hero-rise">Rooted in {site.region}</p>
-            <h1 className="display-hero hero-rise mt-6" style={{ animationDelay: "80ms" }}>
-              Real estate isn’t a fashion show for us.
-            </h1>
-            <p className="lede hero-rise mt-8 max-w-xl text-muted-foreground" style={{ animationDelay: "180ms" }}>
-              We’re Kevin, Levi and Kate. A local team that believes in honest conversations, putting in
-              the work and looking after the people who put their trust in us.
-            </p>
-            <div className="hero-rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: "260ms" }}>
-              <ActionLink to="/our-team">Get to know us</ActionLink>
-              <ActionLink to="/how-we-work" variant="outline">
-                How we work
-              </ActionLink>
+            <div className="shell relative -mt-24 pb-16 sm:-mt-32 lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-end lg:pb-[clamp(2.5rem,7svh,6rem)] lg:pt-[clamp(6rem,14svh,10rem)]">
+              <div className="lg:w-[58%]">
+                <p className="eyebrow hero-rise">Rooted in {site.region}</p>
+                <h1 className="display-hero hero-rise mt-6" style={{ animationDelay: "80ms" }}>
+                  Real estate isn’t a fashion show for us.
+                </h1>
+                <p
+                  className="lede hero-rise mt-8 max-w-xl text-muted-foreground"
+                  style={{ animationDelay: "180ms" }}
+                >
+                  We’re Kevin, Levi and Kate. A local team that believes in honest conversations,
+                  putting in the work and looking after the people who put their trust in us.
+                </p>
+                <div
+                  className="hero-rise mt-10 flex flex-wrap gap-4"
+                  style={{ animationDelay: "260ms" }}
+                >
+                  <ActionLink to="/our-team">Get to know us</ActionLink>
+                  <ActionLink to="/how-we-work" variant="outline">
+                    How we work
+                  </ActionLink>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 02 — Introduction */}
-      <section className="theme-light section-y">
-        <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-6 lg:col-start-1">
-            <h2 className="display-section">
-              Good people.
-              <br />
-              <em>Hard work.</em>
-            </h2>
-            <div className="lede mt-10 max-w-xl space-y-6">
-              <p>
-                You might know us from a sold sign down the road, a friend who’s worked with us, or
-                something we’ve been involved with around town.
-              </p>
-              <p>However you found us, we’re glad you’re here.</p>
+          </section>
+        }
+        under={
+          <section className="theme-light section-y">
+            <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
+              <Reveal className="lg:col-span-6 lg:col-start-1">
+                <h2 className="display-section">
+                  Good people.
+                  <br />
+                  <em>Hard work.</em>
+                </h2>
+                <div className="lede mt-10 max-w-xl space-y-6">
+                  <p>
+                    You might know us from a sold sign down the road, a friend who’s worked with us,
+                    or something we’ve been involved with around town.
+                  </p>
+                  <p>However you found us, we’re glad you’re here.</p>
+                </div>
+                <div className="mt-6 max-w-xl space-y-6 text-muted-foreground">
+                  <p>
+                    We’re a real estate team that believes the way you do business matters just as
+                    much as the business you do.
+                  </p>
+                  <p>
+                    For us, that means being honest, showing up when it matters and never being
+                    afraid to get our hands dirty.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal className="lg:col-span-5 lg:col-start-8 lg:mt-24" delay={120}>
+                <Photo
+                  image={images.jerseys}
+                  className="aspect-[4/5]"
+                  imgClassName="object-top"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                />
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Kevin and Levi at the Platinum Key Realty office.
+                </p>
+              </Reveal>
             </div>
-            <div className="mt-6 max-w-xl space-y-6 text-muted-foreground">
-              <p>
-                We’re a real estate team that believes the way you do business matters just as much as
-                the business you do.
-              </p>
-              <p>
-                For us, that means being honest, showing up when it matters and never being afraid to
-                get our hands dirty.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal className="lg:col-span-5 lg:col-start-8 lg:mt-24" delay={120}>
-            <Photo image={images.jerseys} className="aspect-[4/5]" imgClassName="object-top" sizes="(min-width: 1024px) 40vw, 100vw" />
-            <p className="mt-4 text-sm text-muted-foreground">Kevin and Levi at the Platinum Key Realty office.</p>
-          </Reveal>
-        </div>
-      </section>
+          </section>
+        }
+      />
 
       {/* 03 — The people */}
       <section className="theme-light pb-[clamp(4.5rem,3rem+7vw,9.5rem)]">
@@ -186,7 +223,9 @@ function Home() {
                     <p className="eyebrow">{m.position}</p>
                     <h3 className="display-sub mt-4">{m.fullName}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
-                    <p className="mt-6 border-t border-border pt-6 text-muted-foreground">{m.intro}</p>
+                    <p className="mt-6 border-t border-border pt-6 text-muted-foreground">
+                      {m.intro}
+                    </p>
                     <span className="mt-auto inline-flex items-center gap-3 pt-8 text-[0.9375rem] font-medium">
                       Meet {m.name} <Arrow />
                     </span>
@@ -212,11 +251,13 @@ function Home() {
             </h2>
             <div className="mt-10 max-w-lg space-y-6 text-muted-foreground">
               <p>
-                Sometimes it’s cutting the grass. Sometimes it’s moving furniture, touching up paint or
-                making sure the front porch looks its best before the photographer arrives.
+                Sometimes it’s cutting the grass. Sometimes it’s moving furniture, touching up paint
+                or making sure the front porch looks its best before the photographer arrives.
               </p>
               <p>Whatever makes sense for the property, we’re not afraid to get involved.</p>
-              <p className="text-foreground">Because putting a sign in the ground is only part of the job.</p>
+              <p className="text-foreground">
+                Because putting a sign in the ground is only part of the job.
+              </p>
             </div>
             <div className="mt-10">
               <TextLink to="/how-we-work">See how we work</TextLink>
@@ -225,17 +266,24 @@ function Home() {
           <div className="lg:col-span-5 lg:col-start-8">
             <ol className="border-b border-border">
               {workLines.map((line, i) => (
-                <Reveal as="li" key={line} delay={i * 90} className="flex items-baseline gap-6 border-t border-border py-6">
+                <Reveal
+                  as="li"
+                  key={line}
+                  delay={i * 90}
+                  className="flex items-baseline gap-6 border-t border-border py-6"
+                >
                   <span className="w-8 shrink-0 text-xs tracking-[0.16em] text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-[clamp(1.4rem,1.1rem+1.3vw,2.1rem)] italic leading-snug">{line}</span>
+                  <span className="font-display text-[clamp(1.4rem,1.1rem+1.3vw,2.1rem)] italic leading-snug">
+                    {line}
+                  </span>
                 </Reveal>
               ))}
             </ol>
             <p className="mt-6 text-sm text-muted-foreground">
-              What we take on depends on the home. When a job needs a qualified trade, we’ll help line
-              one up.
+              What we take on depends on the home. When a job needs a qualified trade, we’ll help
+              line one up.
             </p>
           </div>
         </div>
@@ -281,7 +329,8 @@ function Home() {
       <section className="theme-purple section-y">
         <Reveal as="figure" className="shell">
           <blockquote className="max-w-6xl font-display text-[clamp(2.1rem,1.2rem+4.4vw,5.25rem)] italic leading-[1.08]">
-            “I don’t want to work for you. I want to work <span className="text-accent-text">with</span> you.”
+            “I don’t want to work for you. I want to work{" "}
+            <span className="text-accent-text">with</span> you.”
           </blockquote>
           <figcaption className="mt-10 flex items-center gap-5 text-[0.9375rem] text-muted-foreground">
             <span aria-hidden="true" className="h-px w-12 bg-current" />
@@ -302,12 +351,12 @@ function Home() {
               <div className="mt-10 max-w-xl space-y-6">
                 <p className="lede">
                   The communities we work in are the same communities we live in, spend time in and
-                  care about. We’re grateful for the people who have supported us over the years, and
-                  giving back has become an important part of what we do.
+                  care about. We’re grateful for the people who have supported us over the years,
+                  and giving back has become an important part of what we do.
                 </p>
                 <p className="text-muted-foreground">
-                  None of it happens on our own. The golfers, the volunteers, the local businesses and
-                  everyone who buys a ticket are the ones who make these numbers what they are.
+                  None of it happens on our own. The golfers, the volunteers, the local businesses
+                  and everyone who buys a ticket are the ones who make these numbers what they are.
                 </p>
               </div>
               <div className="mt-10">
@@ -315,14 +364,24 @@ function Home() {
               </div>
             </Reveal>
             <Reveal as="figure" className="lg:col-span-5 lg:col-start-8" delay={120}>
-              <Photo image={images.knightsGame} className="aspect-square" sizes="(min-width: 1024px) 40vw, 100vw" />
-              <figcaption className="mt-4 text-sm text-muted-foreground">Rinkside at a London Knights game.</figcaption>
+              <Photo
+                image={images.knightsGame}
+                className="aspect-square"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+              <figcaption className="mt-4 text-sm text-muted-foreground">
+                Rinkside at a London Knights game.
+              </figcaption>
             </Reveal>
           </div>
 
           <dl className="mt-16 grid gap-x-8 border-t border-foreground sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
             {communityFigures.map((f, i) => (
-              <Reveal key={f.label} delay={i * 80} className="border-b border-border py-8 lg:border-b-0">
+              <Reveal
+                key={f.label}
+                delay={i * 80}
+                className="border-b border-border py-8 lg:border-b-0"
+              >
                 <dt className="font-display text-[clamp(2.25rem,1.5rem+1.4vw,3rem)] leading-none">
                   <CountUp value={f.value} />
                 </dt>
@@ -331,7 +390,8 @@ function Home() {
             ))}
           </dl>
           <p className="mt-6 text-sm text-muted-foreground">
-            {impact.cmhaTotal.value}: {impact.cmhaTotal.source.charAt(0).toLowerCase() + impact.cmhaTotal.source.slice(1)}
+            {impact.cmhaTotal.value}:{" "}
+            {impact.cmhaTotal.source.charAt(0).toLowerCase() + impact.cmhaTotal.source.slice(1)}
           </p>
         </div>
       </section>
@@ -341,9 +401,14 @@ function Home() {
       <section className="theme-light section-y" aria-labelledby="home-community-stories">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
           <Reveal as="figure" className="lg:col-span-5">
-            <Photo image={images.caringCupboard} className="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Photo
+              image={images.caringCupboard}
+              className="aspect-[4/3]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
             <figcaption className="mt-4 text-sm text-muted-foreground">
-              {impact.caringCupboard.presented}. {impact.caringCupboard.value} {impact.caringCupboard.label}.
+              {impact.caringCupboard.presented}. {impact.caringCupboard.value}{" "}
+              {impact.caringCupboard.label}.
             </figcaption>
           </Reveal>
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
@@ -465,8 +530,8 @@ function Home() {
             </h2>
             <div className="mt-8 space-y-5 text-muted-foreground">
               <p>
-                Most days, you’ll find us somewhere between a showing, a community event, a lawn that
-                needs cutting and whatever else the day throws at us.
+                Most days, you’ll find us somewhere between a showing, a community event, a lawn
+                that needs cutting and whatever else the day throws at us.
               </p>
               <p>
                 If you want to see what we’re up to, you’ll usually find us on Facebook
