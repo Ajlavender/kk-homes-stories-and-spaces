@@ -21,6 +21,13 @@ export const site = {
   },
 } as const;
 
+// The team's public Google listing. Reviews shown on the site are read from here.
+export const googleListing = {
+  placeId: "ChIJkyZB8vsGFA0ROJpCbUtPiyQ",
+  name: "Kevin Kingma & Levi Kap – Platinum Key Realty Inc.",
+  writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJkyZB8vsGFA0ROJpCbUtPiyQ",
+} as const;
+
 export const primaryNav = [
   { to: "/our-team", label: "Our Team" },
   { to: "/how-we-work", label: "How We Work" },

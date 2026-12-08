@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero, Reveal, TextLink } from "@/components/site/primitives";
+import { Reviews, reviewsQuery } from "@/components/site/Reviews";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/selling")({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/selling")({
         "Honest pricing guidance, hands-on preparation, proper photography and steady communication. How Kevin and Levi sell homes across Middlesex County.",
     }),
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery),
   component: Selling,
 });
 
@@ -78,6 +80,8 @@ function Selling() {
           </figcaption>
         </Reveal>
       </section>
+
+      <Reviews id="selling-reviews" className="theme-charcoal" compact />
 
       <section className="theme-light section-y" aria-labelledby="selling-form">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-8">

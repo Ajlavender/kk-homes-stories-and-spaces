@@ -288,3 +288,11 @@
   .reveal-armed { opacity: 1; transform: none; }
   .reveal-in, .hero-rise, .menu-item { animation: none; transition: none; }
 }
+
+/* Sideways-scrolling tracks keep their scroll, without the bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

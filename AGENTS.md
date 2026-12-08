@@ -37,3 +37,4 @@ use the editor.
 - Do not name a custom utility after a Tailwind built-in (e.g. `overline`); the small label style is `eyebrow`. Why: the built-in silently merges in.
 - Contact inquiries are written only by `submitInquiry` (server function, service-role insert); the `inquiries` table has no visitor policies. Rules live in `src/lib/inquiry.ts` with tests beside it. Why: success is shown only after a saved record, and visitors can never read submissions.
 - No sitemap or canonical URLs until a public site address exists. Why: they must not point at a preview address.
+- Google reviews are fetched only by the scheduled refresh route (`src/lib/reviews.server.ts`) and saved to `google_listing` / `google_reviews`; pages read the saved rows through `getGoogleReviews` and never call Google. Display rules live in `src/lib/reviews.ts` with tests beside it. Why: fast pages, one Google request a day, and the last saved reviews survive a Google outage.

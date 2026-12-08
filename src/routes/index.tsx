@@ -11,6 +11,7 @@ import {
   TextLink,
 } from "@/components/site/primitives";
 import { Golf2026 } from "@/components/site/Golf2026";
+import { Reviews, reviewsQuery } from "@/components/site/Reviews";
 import { StoryRow } from "@/components/site/StoryList";
 import { images } from "@/content/images";
 import { impact, site } from "@/content/site";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/")({
     }),
     scripts: [jsonLd({ "@context": "https://schema.org", ...teamLd })],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery),
   component: Home,
 });
 
@@ -240,6 +242,9 @@ function Home() {
           </figcaption>
         </Reveal>
       </section>
+
+      {/* In their words — Google reviews, exactly as written */}
+      <Reviews id="home-reviews" />
 
       {/* 05 — Philosophy */}
       <section className="theme-purple section-y">

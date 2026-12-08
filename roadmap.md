@@ -2,6 +2,7 @@
 
 ## Done
 - Public site: all pages, shared header/footer, stories, saved contact form, legal pages, tests
+- Google reviews carousel on Home, Buying and Selling (five reviews Google shares publicly, refreshed daily)
 
 ## Open (waiting on the owner)
 - Kate: photo, full name, bio — needs files/details from the team
@@ -14,3 +15,4 @@
 - HighLevel connection — needs account access
 - Sitemap and canonical addresses — needs the public site address (publish / domain)
 - Kate's private editing area — next build, on request
+- Full Google review list (all reviews, choose featured) — needs sign-in with the Google account that manages the listing

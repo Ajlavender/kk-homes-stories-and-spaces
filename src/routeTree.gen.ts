@@ -24,6 +24,7 @@ import { Route as OurCommunityIndexRouteImport } from './routes/our-community.in
 import { Route as OurCommunitySlugRouteImport } from './routes/our-community.$slug'
 import { Route as RealTalkIndexRouteImport } from './routes/real-talk.index'
 import { Route as RealTalkSlugRouteImport } from './routes/real-talk.$slug'
+import { Route as ApiPublicJobsRefreshGoogleReviewsRouteImport } from './routes/api/public/jobs/refresh-google-reviews'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,12 @@ const RealTalkSlugRoute = RealTalkSlugRouteImport.update({
   path: '/real-talk/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsRefreshGoogleReviewsRoute =
+  ApiPublicJobsRefreshGoogleReviewsRouteImport.update({
+    id: '/api/public/jobs/refresh-google-reviews',
+    path: '/api/public/jobs/refresh-google-reviews',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/real-talk/$slug': typeof RealTalkSlugRoute
   '/our-community/': typeof OurCommunityIndexRoute
   '/real-talk/': typeof RealTalkIndexRoute
+  '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +142,7 @@ export interface FileRoutesByTo {
   '/real-talk/$slug': typeof RealTalkSlugRoute
   '/our-community': typeof OurCommunityIndexRoute
   '/real-talk': typeof RealTalkIndexRoute
+  '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +161,7 @@ export interface FileRoutesById {
   '/real-talk/$slug': typeof RealTalkSlugRoute
   '/our-community/': typeof OurCommunityIndexRoute
   '/real-talk/': typeof RealTalkIndexRoute
+  '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/real-talk/$slug'
     | '/our-community/'
     | '/real-talk/'
+    | '/api/public/jobs/refresh-google-reviews'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/real-talk/$slug'
     | '/our-community'
     | '/real-talk'
+    | '/api/public/jobs/refresh-google-reviews'
   id:
     | '__root__'
     | '/'
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
     | '/real-talk/$slug'
     | '/our-community/'
     | '/real-talk/'
+    | '/api/public/jobs/refresh-google-reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,6 +236,7 @@ export interface RootRouteChildren {
   RealTalkSlugRoute: typeof RealTalkSlugRoute
   OurCommunityIndexRoute: typeof OurCommunityIndexRoute
   RealTalkIndexRoute: typeof RealTalkIndexRoute
+  ApiPublicJobsRefreshGoogleReviewsRoute: typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -332,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RealTalkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/refresh-google-reviews': {
+      id: '/api/public/jobs/refresh-google-reviews'
+      path: '/api/public/jobs/refresh-google-reviews'
+      fullPath: '/api/public/jobs/refresh-google-reviews'
+      preLoaderRoute: typeof ApiPublicJobsRefreshGoogleReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -351,6 +372,8 @@ const rootRouteChildren: RootRouteChildren = {
   RealTalkSlugRoute: RealTalkSlugRoute,
   OurCommunityIndexRoute: OurCommunityIndexRoute,
   RealTalkIndexRoute: RealTalkIndexRoute,
+  ApiPublicJobsRefreshGoogleReviewsRoute:
+    ApiPublicJobsRefreshGoogleReviewsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

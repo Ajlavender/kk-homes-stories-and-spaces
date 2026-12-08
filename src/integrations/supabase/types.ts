@@ -14,6 +14,77 @@ export type Database = {
   }
   public: {
     Tables: {
+      google_listing: {
+        Row: {
+          fetched_at: string
+          maps_uri: string | null
+          place_id: string
+          rating: number | null
+          review_count: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          fetched_at?: string
+          maps_uri?: string | null
+          place_id: string
+          rating?: number | null
+          review_count?: number | null
+        }
+        Update: {
+          fetched_at?: string
+          maps_uri?: string | null
+          place_id?: string
+          rating?: number | null
+          review_count?: number | null
+        }
+        Relationships: []
+      }
+      google_reviews: {
+        Row: {
+          author_name: string
+          author_photo_uri: string | null
+          author_uri: string | null
+          body: string
+          created_at: string
+          hidden: boolean
+          last_seen_at: string
+          place_id: string
+          published_at: string
+          rating: number
+          review_id: string
+          review_uri: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          author_photo_uri?: string | null
+          author_uri?: string | null
+          body: string
+          created_at?: string
+          hidden?: boolean
+          last_seen_at?: string
+          place_id: string
+          published_at: string
+          rating: number
+          review_id: string
+          review_uri?: string | null
+        }
+        Update: {
+          author_name?: string
+          author_photo_uri?: string | null
+          author_uri?: string | null
+          body?: string
+          created_at?: string
+          hidden?: boolean
+          last_seen_at?: string
+          place_id?: string
+          published_at?: string
+          rating?: number
+          review_id?: string
+          review_uri?: string | null
+        }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           category: string
