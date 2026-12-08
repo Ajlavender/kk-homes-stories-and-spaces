@@ -7,6 +7,12 @@ import knightsGame from "@/assets/knights-game.webp.asset.json";
 import dressingRoom from "@/assets/knights-dressing-room.webp.asset.json";
 import lockup from "@/assets/kk-logo-lockup.webp.asset.json";
 import mark from "@/assets/kk-mark.webp.asset.json";
+import kate from "@/assets/kate.webp.asset.json";
+import teamOffice from "@/assets/team-office.webp.asset.json";
+import cmhaCheque from "@/assets/cmha-cheque-2026.webp.asset.json";
+import caringCupboard from "@/assets/caring-cupboard.webp.asset.json";
+import golfPoster from "@/assets/golf-fore-2026-poster.webp.asset.json";
+import golfVideo from "@/assets/golf-fore-mental-health-2026.mp4.asset.json";
 
 export type SiteImage = { src: string; width: number; height: number; alt: string };
 
@@ -53,6 +59,30 @@ export const images = {
     height: 1600,
     alt: "Levi and Kevin standing in the London Knights dressing room in K&K caps.",
   },
+  kate: {
+    src: kate.url,
+    width: 960,
+    height: 960,
+    alt: "Black-and-white portrait of Kate smiling in a dark blazer.",
+  },
+  teamOffice: {
+    src: teamOffice.url,
+    width: 1280,
+    height: 1590,
+    alt: "Kevin, Kate and Levi standing together in the Platinum Key Realty office in K&K shirts and caps, Kevin pointing at the ceiling and Kate wearing an oversized K&K medallion.",
+  },
+  cmhaCheque: {
+    src: cmhaCheque.url,
+    width: 1600,
+    height: 1210,
+    alt: "Levi, Kate and Kevin with six others outside the Canadian Mental Health Association Thames Valley office, holding a large cheque for $85,000 dated July 28, 2026, with the memo Golf Fore Mental Health.",
+  },
+  caringCupboard: {
+    src: caringCupboard.url,
+    width: 1086,
+    height: 815,
+    alt: "Kate, Levi and Kevin with five volunteers in a food bank storeroom, holding a large K&K cheque for $1,000 made out to the Caring Cupboard, dated November 19, 2026.",
+  },
   lockup: {
     src: lockup.url,
     width: 720,
@@ -66,3 +96,17 @@ export const images = {
     alt: "",
   },
 } satisfies Record<string, SiteImage>;
+
+// Self-hosted video. Shown without sound; the original is on Kevin's Facebook page.
+export const videos = {
+  golf2026: {
+    src: golfVideo.url,
+    poster: golfPoster.url,
+    width: 1280,
+    height: 720,
+    title: "2026 Golf Fore Mental Health",
+    description:
+      "A 33-second silent recap of the 2026 Golf Fore Mental Health tournament: golfers arriving and playing, the dinner afterwards, and an on-screen total that counts up to $85,000 for CMHA Thames Valley Addiction and Mental Health Services, ending on a thank-you.",
+    sourceUrl: "https://www.facebook.com/share/v/1CstHBgrjz/",
+  },
+} as const;

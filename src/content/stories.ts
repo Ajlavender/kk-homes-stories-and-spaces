@@ -212,6 +212,8 @@ const all: Story[] = [
     body: [
       { t: "p", text: "Every year, a lot of good people take a day, pick up their clubs and come out in support of local mental health. Golf Fore Mental Health is an event we’re proud to be part of." },
       { t: "p", text: "Together with the annual tournaments and other community fundraising events, this community has helped raise more than $150,000 for local Canadian Mental Health Association initiatives. That figure comes from the published K&K feature, and we’ll update it here when a new total is confirmed." },
+      { t: "p", text: "In 2026, the tournament raised $85,000 for CMHA Thames Valley Addiction and Mental Health Services. The cheque was handed over on July 28." },
+      { t: "q", text: "Alone we can do so little. Together we can do so much.", by: "From Kevin’s thank-you to everyone who took part" },
       { t: "h", text: "Look what we accomplished together" },
       { t: "p", text: "We want to be careful about how we say this. We didn’t raise that money. The golfers did, and the volunteers, the local businesses and everyone who bought a ticket or told a friend. We’re grateful to play a part." },
       { t: "h", text: "Want to be part of the next one?" },

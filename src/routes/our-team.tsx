@@ -79,8 +79,8 @@ function OurTeam() {
       <PageHero
         eyebrow="Our team"
         title="Three people. One team."
-        image={images.faceoff}
-        imagePosition="object-top"
+        image={images.teamOffice}
+        imagePosition="object-[50%_20%]"
       >
         <p>
           Kevin and Levi are the faces you’ll see on the signs. Kate is the reason the wheels stay on.

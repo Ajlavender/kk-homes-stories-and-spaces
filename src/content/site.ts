@@ -49,6 +49,16 @@ export const impact = {
     source: "As reported in the published K&K feature, “Real estate isn’t a fashion show for us.”",
     note: "Raised through annual golf tournaments and community fundraising events.",
   },
+  golf2026: {
+    value: "$85,000",
+    label: "raised at the 2026 Golf Fore Mental Health tournament for CMHA Thames Valley Addiction and Mental Health Services",
+    presented: "July 28, 2026",
+  },
+  caringCupboard: {
+    value: "$1,000",
+    label: "for the Caring Cupboard",
+    presented: "November 19, 2026",
+  },
   anthem: {
     value: "$5,000",
     label: "raised for CMHA by singing the national anthem live at an NPHL hockey game",

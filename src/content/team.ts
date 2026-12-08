@@ -72,7 +72,7 @@ export const team: TeamMember[] = [
     positionLine: "The one keeping everything together behind the play.",
     intro:
       "The organization and day-to-day coordination that keeps the whole team moving.",
-    image: null,
+    image: images.kate,
     panelLine: "Nobody scores if nobody’s keeping the net.",
     bio: [
       "Every busy team has someone who keeps it all together. For us, that’s Kate.",
