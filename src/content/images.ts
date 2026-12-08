@@ -7,6 +7,7 @@ import knightsGame from "@/assets/knights-game.webp.asset.json";
 import dressingRoom from "@/assets/knights-dressing-room.webp.asset.json";
 import lockup from "@/assets/kk-logo-lockup.webp.asset.json";
 import mark from "@/assets/kk-mark.webp.asset.json";
+import kevinSold from "@/assets/kevin-sold-sign.webp.asset.json";
 import kate from "@/assets/kate.webp.asset.json";
 import teamOffice from "@/assets/team-office.webp.asset.json";
 import cmhaCheque from "@/assets/cmha-cheque-2026.webp.asset.json";
@@ -58,6 +59,12 @@ export const images = {
     width: 1200,
     height: 1600,
     alt: "Levi and Kevin standing in the London Knights dressing room in K&K caps.",
+  },
+  kevinSold: {
+    src: kevinSold.url,
+    width: 1440,
+    height: 811,
+    alt: "Kevin Kingma on the front lawn of a two-storey house, wearing a tool belt and work gloves, holding a cordless saw in one hand and a red SOLD sign in the other, with a dumpster in the driveway.",
   },
   kate: {
     src: kate.url,

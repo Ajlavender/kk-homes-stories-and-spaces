@@ -10,6 +10,7 @@ import {
   TextAnchor,
   TextLink,
 } from "@/components/site/primitives";
+import { Golf2026 } from "@/components/site/Golf2026";
 import { StoryRow } from "@/components/site/StoryList";
 import { images } from "@/content/images";
 import { impact, site } from "@/content/site";
@@ -36,6 +37,14 @@ const workLines = [
   "Sweeping off the front porch.",
 ];
 
+// Approved figures only; each comes from src/content/site.ts.
+const communityFigures = [
+  { value: impact.cmhaTotal.value, label: "Raised with our community for local Canadian Mental Health Association initiatives." },
+  { value: impact.golf2026.value, label: "Raised at the 2026 Golf Fore Mental Health tournament for CMHA Thames Valley." },
+  { value: impact.anthem.value, label: "Raised for CMHA by singing the national anthem live at an NPHL hockey game." },
+  { value: impact.caringCupboard.value, label: "For the Caring Cupboard, November 2026." },
+];
+
 const pathways = [
   {
     to: "/buying",
@@ -57,6 +66,7 @@ const pathways = [
 function Home() {
   const realTalk = stories.filter((s) => s.home === "real-talk");
   const featured = realTalk.find((s) => s.featured) ?? realTalk[0];
+  const communityStories = stories.filter((s) => s.home === "community");
   const secondary = realTalk.filter((s) => s !== featured).slice(0, 3);
 
   return (
@@ -205,6 +215,16 @@ function Home() {
             </p>
           </div>
         </div>
+        <Reveal as="figure" className="shell mt-16 lg:mt-24">
+          <Photo
+            image={images.kevinSold}
+            className="aspect-[4/3] sm:aspect-[16/9]"
+            sizes="(min-width: 1536px) 1400px, 100vw"
+          />
+          <figcaption className="mt-4 text-sm text-muted-foreground">
+            Kevin, tool belt on. A saw in one hand and a sold sign in the other.
+          </figcaption>
+        </Reveal>
       </section>
 
       {/* 05 — Philosophy */}
@@ -221,35 +241,74 @@ function Home() {
       </section>
 
       {/* 06 — Community */}
-      <section className="theme-light section-y">
+      <section className="theme-light section-y" aria-labelledby="home-community">
+        <div className="shell">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+            <Reveal className="lg:col-span-6">
+              <p className="eyebrow">Our community</p>
+              <h2 id="home-community" className="display-section mt-6">
+                This is home for us, <em>too.</em>
+              </h2>
+              <div className="mt-10 max-w-xl space-y-6">
+                <p className="lede">
+                  The communities we work in are the same communities we live in, spend time in and
+                  care about. We’re grateful for the people who have supported us over the years, and
+                  giving back has become an important part of what we do.
+                </p>
+                <p className="text-muted-foreground">
+                  None of it happens on our own. The golfers, the volunteers, the local businesses and
+                  everyone who buys a ticket are the ones who make these numbers what they are.
+                </p>
+              </div>
+              <div className="mt-10">
+                <TextLink to="/our-community">Explore our community</TextLink>
+              </div>
+            </Reveal>
+            <Reveal as="figure" className="lg:col-span-5 lg:col-start-8" delay={120}>
+              <Photo image={images.knightsGame} className="aspect-square" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <figcaption className="mt-4 text-sm text-muted-foreground">Rinkside at a London Knights game.</figcaption>
+            </Reveal>
+          </div>
+
+          <dl className="mt-16 grid gap-x-8 border-t border-foreground sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+            {communityFigures.map((f, i) => (
+              <Reveal key={f.label} delay={i * 80} className="border-b border-border py-8 lg:border-b-0">
+                <dt className="font-display text-[clamp(2.25rem,1.5rem+1.4vw,3rem)] leading-none">{f.value}</dt>
+                <dd className="mt-4 text-[0.9375rem] text-muted-foreground">{f.label}</dd>
+              </Reveal>
+            ))}
+          </dl>
+          <p className="mt-6 text-sm text-muted-foreground">
+            {impact.cmhaTotal.value}: {impact.cmhaTotal.source.charAt(0).toLowerCase() + impact.cmhaTotal.source.slice(1)}
+          </p>
+        </div>
+      </section>
+
+      <Golf2026 id="home-golf-2026" />
+
+      <section className="theme-light section-y" aria-labelledby="home-community-stories">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-5">
-            <Photo image={images.knightsGame} className="aspect-square" sizes="(min-width: 1024px) 40vw, 100vw" />
-            <p className="mt-4 text-sm text-muted-foreground">Rinkside at a London Knights game.</p>
+          <Reveal as="figure" className="lg:col-span-5">
+            <Photo image={images.caringCupboard} className="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <figcaption className="mt-4 text-sm text-muted-foreground">
+              {impact.caringCupboard.presented}. {impact.caringCupboard.value} {impact.caringCupboard.label}.
+            </figcaption>
           </Reveal>
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
-            <p className="eyebrow">Our community</p>
-            <h2 className="display-section mt-6">
-              This is home for us, <em>too.</em>
+            <p className="eyebrow">Around town</p>
+            <h2 id="home-community-stories" className="display-section mt-6">
+              Showing up, <em>close to home.</em>
             </h2>
-            <p className="lede mt-10 max-w-xl">
-              The communities we work in are the same communities we live in, spend time in and care
-              about. We’re grateful for the people who have supported us over the years, and giving back
-              has become an important part of what we do.
-            </p>
-            <dl className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
-              <div>
-                <dt className="font-display text-[clamp(2.5rem,2rem+2vw,3.75rem)] leading-none">{impact.cmhaTotal.value}</dt>
-                <dd className="mt-4 text-muted-foreground">{impact.cmhaTotal.label}.</dd>
-              </div>
-              <div>
-                <dt className="font-display text-[clamp(2.5rem,2rem+2vw,3.75rem)] leading-none">{impact.anthem.value}</dt>
-                <dd className="mt-4 text-muted-foreground">{impact.anthem.label}.</dd>
-              </div>
-            </dl>
-            <p className="mt-6 text-sm text-muted-foreground">{impact.cmhaTotal.source}</p>
+            <div className="mt-10 border-b border-border">
+              {communityStories.map((s) => (
+                <StoryRow key={s.slug} story={s} />
+              ))}
+            </div>
             <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
-              <TextLink to="/our-community">Explore our community</TextLink>
+              <TextLink to="/our-community">More from our community</TextLink>
+              <TextAnchor href={site.social.facebook} external>
+                Follow along on Facebook
+              </TextAnchor>
             </div>
           </Reveal>
         </div>

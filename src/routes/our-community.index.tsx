@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Arrow, ClosingInvite, PageHero, Photo, Reveal, TextAnchor, TextLink } from "@/components/site/primitives";
 import { StoryRow } from "@/components/site/StoryList";
-import { images, videos } from "@/content/images";
+import { Golf2026 } from "@/components/site/Golf2026";
+import { images } from "@/content/images";
 import { impact, site } from "@/content/site";
 import { stories } from "@/content/stories";
 import { seo } from "@/lib/seo";
@@ -93,70 +94,7 @@ function Community() {
         </div>
       </section>
 
-      {/* 2026 tournament */}
-      <section className="theme-charcoal section-y" aria-labelledby="golf-2026">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <Reveal className="lg:col-span-7">
-              <p className="eyebrow">Golf Fore Mental Health, 2026</p>
-              <h2 id="golf-2026" className="display-section mt-6">
-                {impact.golf2026.value}, <em>one day on the course.</em>
-              </h2>
-            </Reveal>
-            <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
-              <p className="text-muted-foreground">
-                This year’s tournament raised {impact.golf2026.value} for CMHA Thames Valley Addiction
-                and Mental Health Services. Thank you to everyone who golfed, volunteered, sponsored
-                and showed up.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <Reveal as="figure" className="lg:col-span-7">
-              <div className="overflow-hidden bg-muted">
-                <video
-                  className="block aspect-video h-auto w-full"
-                  controls
-                  muted
-                  playsInline
-                  preload="none"
-                  poster={videos.golf2026.poster}
-                  width={videos.golf2026.width}
-                  height={videos.golf2026.height}
-                  aria-label={videos.golf2026.title}
-                  aria-describedby="golf-2026-video-desc"
-                >
-                  <source src={videos.golf2026.src} type="video/mp4" />
-                </video>
-              </div>
-              <figcaption className="mt-4 text-sm text-muted-foreground">
-                A short look back at the day.{" "}
-                <span id="golf-2026-video-desc" className="sr-only">
-                  {videos.golf2026.description}
-                </span>
-                <TextAnchor href={videos.golf2026.sourceUrl} external className="ml-2">
-                  Watch on Facebook
-                </TextAnchor>
-              </figcaption>
-            </Reveal>
-            <Reveal as="figure" className="lg:col-span-5" delay={120}>
-              <Photo image={images.cmhaCheque} className="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />
-              <figcaption className="mt-4 text-sm text-muted-foreground">
-                {impact.golf2026.presented}. Handing over the cheque at CMHA Thames Valley.
-              </figcaption>
-              <blockquote className="mt-10 border-l-2 border-accent-text pl-6">
-                <p className="display-sub italic">
-                  “Alone we can do so little. Together we can do so much.”
-                </p>
-                <footer className="mt-3 text-sm text-muted-foreground">
-                  From Kevin’s thank-you to everyone who took part
-                </footer>
-              </blockquote>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <Golf2026 />
 
       {/* Two features */}
       <section className="theme-dark section-y">

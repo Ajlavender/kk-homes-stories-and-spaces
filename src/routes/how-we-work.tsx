@@ -68,7 +68,7 @@ const matDetails = [
 function HowWeWork() {
   return (
     <>
-      <PageHero eyebrow="How we work" title="More than putting a sign in the ground.">
+      <PageHero eyebrow="How we work" title="More than putting a sign in the ground." image={images.kevinSold}>
         <p>
           A lot of people picture selling a home as photos, a sign and a wait. We think the work that
           happens before, during and after a listing is where the job really is.
