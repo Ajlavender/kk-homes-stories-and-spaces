@@ -224,7 +224,7 @@ export function Reviews({
             </div>
           </div>
           <p className="mt-8 text-sm text-muted-foreground">
-            Reviews appear exactly as written on Google Maps, for {googleListing.name}.
+            Reviews appear exactly as written on Google Maps, for {googleListing.name}
           </p>
         </div>
       </div>
