@@ -12,6 +12,7 @@ import {
   TextAnchor,
   TextLink,
 } from "@/components/site/primitives";
+import { FacebookFeed } from "@/components/site/FacebookFeed";
 import { Golf2026 } from "@/components/site/Golf2026";
 import { Reviews, reviewsQuery } from "@/components/site/Reviews";
 import { WorkReels } from "@/components/site/WorkReels";
@@ -442,15 +443,10 @@ function Home() {
       {/* 10 — Social */}
       <section className="theme-charcoal section-y">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="grid grid-cols-2 gap-4 lg:col-span-7 lg:gap-6">
-            <Reveal>
-              <Photo image={images.dressingRoom} className="aspect-[3/4]" sizes="(min-width: 1024px) 28vw, 50vw" />
-            </Reveal>
-            <Reveal className="mt-12 lg:mt-20" delay={120}>
-              <Photo image={images.faceoff} className="aspect-[3/4]" imgClassName="object-top" sizes="(min-width: 1024px) 28vw, 50vw" />
-            </Reveal>
-          </div>
-          <Reveal className="lg:col-span-4 lg:col-start-9" delay={160}>
+          <Reveal className="order-last lg:order-none lg:col-span-6">
+            <FacebookFeed />
+          </Reveal>
+          <Reveal className="lg:col-span-5 lg:col-start-8" delay={160}>
             <p className="eyebrow">Everyday life</p>
             <h2 className="display-section mt-6">
               Come along <em>for the ride.</em>

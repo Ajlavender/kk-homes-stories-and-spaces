@@ -69,10 +69,14 @@ function Privacy() {
 
       <h2>Cookies and tracking</h2>
       <p>
-        This website does not use advertising cookies or third-party tracking pixels, and we don’t
-        embed social media feeds. Typefaces are loaded from Google Fonts, which means your browser
-        makes a request to Google when a page loads. If we add analytics or similar tools in future, we
-        will update this page first.
+        This website does not use advertising cookies or third-party tracking pixels. Typefaces are
+        loaded from Google Fonts, which means your browser makes a request to Google when a page
+        loads. If we add analytics or similar tools in future, we will update this page first.
+      </p>
+      <p>
+        The home page shows our latest Facebook posts in a box provided by Facebook. When you scroll
+        near it, your browser loads that box from Facebook, which may set its own cookies and collect
+        information under its own privacy practices.
       </p>
       <p>
         Links to Facebook, Google, YouTube and the {site.brokerage} website take you to services with
