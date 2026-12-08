@@ -1,7 +1,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { areas } from "@/content/areas";
 import { images } from "@/content/images";
 import { primaryNav, realEstateNav, site, telHref } from "@/content/site";
 import { registrants } from "@/content/team";
@@ -31,6 +32,127 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
         </span>
       </span>
     </Link>
+  );
+}
+
+const megaLink =
+  "group/item block border-t border-border py-4 transition-colors duration-300 hover:text-accent-text focus-visible:text-accent-text";
+
+/** "Real Estate" in the top bar: the link itself, plus a wide panel of real estate pages and service areas. */
+function RealEstateMenu({ label }: { label: string }) {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  // A short grace period lets the pointer cross from the link down to the panel.
+  const closeSoon = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), 220);
+  };
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => cancelClose, []);
+
+  return (
+    <li
+      onMouseEnter={() => {
+        cancelClose();
+        setOpen(true);
+      }}
+      onMouseLeave={closeSoon}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      }}
+      className="flex items-center gap-1"
+    >
+      <Link
+        to="/real-estate"
+        className="nav-line py-2 text-[0.875rem] font-medium tracking-wide text-foreground/85 transition-colors hover:text-foreground"
+        activeProps={{ className: "text-foreground", "aria-current": "page" }}
+      >
+        {label}
+      </Link>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="real-estate-menu"
+        onClick={() => {
+          cancelClose();
+          setOpen((v) => !v);
+        }}
+        className="flex h-11 w-7 items-center justify-center text-foreground/85 hover:text-foreground"
+      >
+        <span className="sr-only">{open ? "Hide" : "Show"} real estate pages and service areas</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 8"
+          className={cn("h-2 w-3 transition-transform duration-300 motion-reduce:transition-none", open && "rotate-180")}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+        >
+          <path d="M1 1.5 6 6.5l5-5" />
+        </svg>
+      </button>
+
+      <div
+        id="real-estate-menu"
+        className={cn(
+          "absolute inset-x-0 top-full border-y border-border bg-obsidian shadow-card-hover transition-[opacity,translate,visibility] duration-300 motion-reduce:transition-none",
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
+        )}
+      >
+        <div className="shell grid grid-cols-12 gap-8 py-10 xl:py-12">
+          <div className="col-span-4">
+            <p className="eyebrow">Real estate</p>
+            <ul className="mt-5 border-b border-border">
+              {realEstateNav
+                .filter((n) => n.to !== "/service-areas")
+                .map((n) => (
+                  <li key={n.to}>
+                    <Link to={n.to} className={megaLink}>
+                      <span className="font-display text-xl">{n.label}</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+          <div className="col-span-7 col-start-6">
+            <div className="flex items-baseline justify-between gap-6">
+              <p className="eyebrow">Service areas</p>
+              <Link
+                to="/service-areas"
+                className="text-[0.875rem] font-medium underline-offset-4 hover:text-accent-text hover:underline"
+              >
+                All service areas
+              </Link>
+            </div>
+            <ul className="mt-5 grid grid-cols-2 gap-x-8 border-b border-border">
+              {areas.map((a) => (
+                <li key={a.slug}>
+                  <Link to="/service-areas/$slug" params={{ slug: a.slug }} className={cn(megaLink, "h-full")}>
+                    <span className="font-display text-xl">{a.name}</span>
+                    <span className="mt-1 block text-[0.875rem] text-muted-foreground">{a.blurb}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
   );
 }
 
@@ -79,9 +201,12 @@ export function Header() {
       >
         <Brand />
 
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-8">
-            {primaryNav.map((item) => (
+        <nav aria-label="Primary" className="hidden min-[1100px]:block">
+          <ul className="flex items-center gap-6 xl:gap-8">
+            {primaryNav.map((item) =>
+              item.to === "/real-estate" ? (
+                <RealEstateMenu key={item.to} label={item.label} />
+              ) : (
               <li key={item.to}>
                 <Link
                   to={item.to}
@@ -94,7 +219,8 @@ export function Header() {
                   {item.label}
                 </Link>
               </li>
-            ))}
+              ),
+            )}
             <li>
               <Link
                 to="/contact"
@@ -110,7 +236,7 @@ export function Header() {
           <Dialog.Trigger asChild>
             <button
               type="button"
-              className="flex min-h-11 shrink-0 items-center gap-3 px-1 text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-foreground xl:hidden"
+              className="flex min-h-11 shrink-0 items-center gap-3 px-1 text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-foreground min-[1100px]:hidden"
             >
               <span className="max-[420px]:sr-only">Menu</span>
               <span aria-hidden="true" className="flex w-6 flex-col gap-1.5">
@@ -175,6 +301,23 @@ export function Header() {
                     </li>
                   ))}
                 </ul>
+                <div className="menu-item mt-6 border-t border-border pt-6" style={{ animationDelay: "450ms" }}>
+                  <p className="eyebrow">Service areas</p>
+                  <ul className="mt-2 flex flex-wrap gap-x-8 text-[0.9375rem]">
+                    {areas.map((a) => (
+                      <li key={a.slug}>
+                        <Link
+                          to="/service-areas/$slug"
+                          params={{ slug: a.slug }}
+                          onClick={() => setOpen(false)}
+                          className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        >
+                          {a.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </nav>
 
               <div className="menu-item shell border-t border-border py-8" style={{ animationDelay: "480ms" }}>
