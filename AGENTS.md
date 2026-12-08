@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Brand, contact details, links and approved figures live only in `src/content/` (site, team, stories, images); pages import them. Why: one place to change, and it maps to database tables when the editing area is built.
+- Only records with `status: "published"` render; quotes in stories must be verbatim from supplied sources. Why: nothing unapproved or invented reaches the public site.
+- Section colour comes from `.theme-dark`, `.theme-charcoal`, `.theme-purple`, `.theme-light` wrappers that re-point the semantic tokens; components use semantic classes only. Why: one component set works on every background.
+- Do not name a custom utility after a Tailwind built-in (e.g. `overline`); the small label style is `eyebrow`. Why: the built-in silently merges in.
+- Contact inquiries are written only by `submitInquiry` (server function, service-role insert); the `inquiries` table has no visitor policies. Rules live in `src/lib/inquiry.ts` with tests beside it. Why: success is shown only after a saved record, and visitors can never read submissions.
+- No sitemap or canonical URLs until a public site address exists. Why: they must not point at a preview address.

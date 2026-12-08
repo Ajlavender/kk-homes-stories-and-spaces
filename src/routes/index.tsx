@@ -1,23 +1,402 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import {
+  ActionAnchor,
+  ActionLink,
+  Arrow,
+  ClosingInvite,
+  Photo,
+  Reveal,
+  TextAnchor,
+  TextLink,
+} from "@/components/site/primitives";
+import { StoryRow } from "@/components/site/StoryList";
+import { images } from "@/content/images";
+import { impact, site } from "@/content/site";
+import { stories, storyPath } from "@/content/stories";
+import { team } from "@/content/team";
+import { jsonLd, seo, teamLd } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: seo({
+      title: "K&K Real Estate Team | Kevin Kingma, Levi Kap & Kate | Platinum Key Realty",
+      description:
+        "Real estate isn’t a fashion show for us. Kevin, Levi and Kate are a local team with Platinum Key Realty Inc., Brokerage, serving Mount Brydges, Strathroy, London and Middlesex County.",
+    }),
+    scripts: [jsonLd({ "@context": "https://schema.org", ...teamLd })],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const workLines = [
+  "Cutting the grass.",
+  "Moving the furniture.",
+  "Touching up the paint.",
+  "Sweeping off the front porch.",
+];
+
+const pathways = [
+  {
+    to: "/buying",
+    title: "Buying a home",
+    text: "Local knowledge, honest opinions on what we’re looking at and someone in your corner from the first showing to the keys.",
+  },
+  {
+    to: "/selling",
+    title: "Selling your home",
+    text: "A straight conversation about price, real work on presentation and steady communication until it’s done.",
+  },
+  {
+    to: "/properties",
+    title: "Exploring available properties",
+    text: "See what Kevin and Levi currently have listed, or tell us what you’re looking for and we’ll keep an eye out.",
+  },
+] as const;
+
+function Home() {
+  const realTalk = stories.filter((s) => s.home === "real-talk");
+  const featured = realTalk.find((s) => s.featured) ?? realTalk[0];
+  const secondary = realTalk.filter((s) => s !== featured).slice(0, 3);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* 01 — Opening */}
+      <section className="theme-dark relative overflow-hidden lg:min-h-[100svh]">
+        <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
+          <Photo
+            image={images.shovels}
+            priority
+            className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
+            imgClassName="object-[50%_30%]"
+            sizes="(min-width: 1024px) 56vw, 100vw"
+          />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-obsidian/80 to-transparent" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-obsidian to-transparent lg:hidden" />
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-obsidian to-transparent lg:block" />
+        </div>
+
+        <div className="shell relative -mt-24 pb-16 sm:-mt-32 lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-end lg:pb-24 lg:pt-40">
+          <div className="lg:w-[58%]">
+            <p className="eyebrow hero-rise">Rooted in {site.region}</p>
+            <h1 className="display-hero hero-rise mt-6" style={{ animationDelay: "80ms" }}>
+              Real estate isn’t a fashion show for us.
+            </h1>
+            <p className="lede hero-rise mt-8 max-w-xl text-muted-foreground" style={{ animationDelay: "180ms" }}>
+              We’re Kevin, Levi and Kate. A local team that believes in honest conversations, putting in
+              the work and looking after the people who put their trust in us.
+            </p>
+            <div className="hero-rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: "260ms" }}>
+              <ActionLink to="/our-team">Get to know us</ActionLink>
+              <ActionLink to="/how-we-work" variant="outline">
+                How we work
+              </ActionLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 — Introduction */}
+      <section className="theme-light section-y">
+        <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6 lg:col-start-1">
+            <h2 className="display-section">
+              Good people.
+              <br />
+              <em>Hard work.</em>
+            </h2>
+            <div className="lede mt-10 max-w-xl space-y-6">
+              <p>
+                You might know us from a sold sign down the road, a friend who’s worked with us, or
+                something we’ve been involved with around town.
+              </p>
+              <p>However you found us, we’re glad you’re here.</p>
+            </div>
+            <div className="mt-6 max-w-xl space-y-6 text-muted-foreground">
+              <p>
+                We’re a real estate team that believes the way you do business matters just as much as
+                the business you do.
+              </p>
+              <p>
+                For us, that means being honest, showing up when it matters and never being afraid to
+                get our hands dirty.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="lg:col-span-5 lg:col-start-8 lg:mt-24" delay={120}>
+            <Photo image={images.jerseys} className="aspect-[4/5]" imgClassName="object-top" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <p className="mt-4 text-sm text-muted-foreground">Kevin and Levi at the Platinum Key Realty office.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 03 — The people */}
+      <section className="theme-light pb-[clamp(4.5rem,3rem+7vw,9.5rem)]">
+        <div className="shell">
+          <Reveal className="border-t border-border pt-12 lg:grid lg:grid-cols-12 lg:gap-8">
+            <p className="eyebrow lg:col-span-3 lg:pt-3">The people behind K&amp;K</p>
+            <h2 className="display-section mt-6 lg:col-span-9 lg:mt-0">
+              It’s about the we. <em>Not the me.</em>
+            </h2>
+          </Reveal>
+
+          <ul className="mt-14 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-20">
+            {team.map((m, i) => (
+              <Reveal as="li" key={m.slug} delay={i * 110} className={i === 1 ? "md:mt-16" : i === 2 ? "md:mt-8" : ""}>
+                {m.image ? (
+                  <Photo image={m.image} className="aspect-[4/5]" imgClassName="object-top" sizes="(min-width: 768px) 30vw, 100vw" />
+                ) : (
+                  <div className="theme-purple flex aspect-[4/5] flex-col justify-between p-8 lg:p-10">
+                    <p className="eyebrow">{m.position}</p>
+                    <p className="font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] italic leading-tight">
+                      “{m.panelLine}”
+                    </p>
+                  </div>
+                )}
+                <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
+                  <h3 className="display-sub">{m.fullName}</h3>
+                  <p className="text-sm text-muted-foreground">{m.role}</p>
+                </div>
+                <p className="mt-4 text-muted-foreground">{m.intro}</p>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className="mt-14 lg:mt-20">
+            <TextLink to="/our-team">Meet the team</TextLink>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 04 — The work behind the sold sign */}
+      <section className="theme-dark section-y">
+        <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6">
+            <p className="eyebrow">How we work</p>
+            <h2 className="display-section mt-6">
+              There’s a lot of work behind that <em>sold sign.</em>
+            </h2>
+            <div className="mt-10 max-w-lg space-y-6 text-muted-foreground">
+              <p>
+                Sometimes it’s cutting the grass. Sometimes it’s moving furniture, touching up paint or
+                making sure the front porch looks its best before the photographer arrives.
+              </p>
+              <p>Whatever makes sense for the property, we’re not afraid to get involved.</p>
+              <p className="text-foreground">Because putting a sign in the ground is only part of the job.</p>
+            </div>
+            <div className="mt-10">
+              <TextLink to="/how-we-work">See how we work</TextLink>
+            </div>
+          </Reveal>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <ol className="border-b border-border">
+              {workLines.map((line, i) => (
+                <Reveal as="li" key={line} delay={i * 90} className="flex items-baseline gap-6 border-t border-border py-6">
+                  <span className="w-8 shrink-0 text-xs tracking-[0.16em] text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-[clamp(1.4rem,1.1rem+1.3vw,2.1rem)] italic leading-snug">{line}</span>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm text-muted-foreground">
+              What we take on depends on the home. When a job needs a qualified trade, we’ll help line
+              one up.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 — Philosophy */}
+      <section className="theme-purple section-y">
+        <Reveal as="figure" className="shell">
+          <blockquote className="max-w-6xl font-display text-[clamp(2.1rem,1.2rem+4.4vw,5.25rem)] italic leading-[1.08]">
+            “I don’t want to work for you. I want to work <span className="text-accent-text">with</span> you.”
+          </blockquote>
+          <figcaption className="mt-10 flex items-center gap-5 text-[0.9375rem] text-muted-foreground">
+            <span aria-hidden="true" className="h-px w-12 bg-current" />
+            Kevin Kingma, Sales Representative
+          </figcaption>
+        </Reveal>
+      </section>
+
+      {/* 06 — Community */}
+      <section className="theme-light section-y">
+        <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-5">
+            <Photo image={images.knightsGame} className="aspect-square" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <p className="mt-4 text-sm text-muted-foreground">Rinkside at a London Knights game.</p>
+          </Reveal>
+          <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
+            <p className="eyebrow">Our community</p>
+            <h2 className="display-section mt-6">
+              This is home for us, <em>too.</em>
+            </h2>
+            <p className="lede mt-10 max-w-xl">
+              The communities we work in are the same communities we live in, spend time in and care
+              about. We’re grateful for the people who have supported us over the years, and giving back
+              has become an important part of what we do.
+            </p>
+            <dl className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
+              <div>
+                <dt className="font-display text-[clamp(2.5rem,2rem+2vw,3.75rem)] leading-none">{impact.cmhaTotal.value}</dt>
+                <dd className="mt-4 text-muted-foreground">{impact.cmhaTotal.label}.</dd>
+              </div>
+              <div>
+                <dt className="font-display text-[clamp(2.5rem,2rem+2vw,3.75rem)] leading-none">{impact.anthem.value}</dt>
+                <dd className="mt-4 text-muted-foreground">{impact.anthem.label}.</dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-sm text-muted-foreground">{impact.cmhaTotal.source}</p>
+            <div className="mt-10 flex flex-wrap gap-x-10 gap-y-5">
+              <TextLink to="/our-community">Explore our community</TextLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 07 — Real estate */}
+      <section className="theme-charcoal section-y">
+        <div className="shell">
+          <Reveal className="lg:grid lg:grid-cols-12 lg:gap-8">
+            <p className="eyebrow lg:col-span-3 lg:pt-3">Real estate</p>
+            <div className="mt-6 lg:col-span-9 lg:mt-0">
+              <h2 className="display-section">
+                When it’s time to <em>make a move.</em>
+              </h2>
+              <p className="mt-8 max-w-xl text-muted-foreground">
+                No pressure and no pitch. When you’re ready, here’s where to start.
+              </p>
+            </div>
+          </Reveal>
+          <ul className="mt-14 border-b border-border lg:mt-20">
+            {pathways.map((p, i) => (
+              <Reveal as="li" key={p.to} delay={i * 90}>
+                <Link
+                  to={p.to}
+                  className="group grid gap-4 border-t border-border py-8 transition-colors duration-300 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10"
+                >
+                  <span className="text-xs tracking-[0.16em] text-muted-foreground md:col-span-1">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-[clamp(1.75rem,1.2rem+2.2vw,3rem)] leading-tight transition-colors duration-300 group-hover:text-accent-text md:col-span-5">
+                    {p.title}
+                  </span>
+                  <span className="text-muted-foreground md:col-span-5">{p.text}</span>
+                  <span className="hidden justify-end md:col-span-1 md:flex">
+                    <Arrow />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 08 — Reputation */}
+      <section className="theme-light section-y">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow">In their words</p>
+            <h2 className="display-section mt-6">
+              The best part of this business is <em>the people.</em>
+            </h2>
+          </Reveal>
+          <Reveal className="lg:col-span-4 lg:col-start-9 lg:pt-10" delay={120}>
+            <p className="lede">
+              A lot of our work comes from referrals: someone we helped telling someone they know.
+            </p>
+            <p className="mt-5 text-muted-foreground">
+              We’d rather you hear it from them than from us. Our reviews are on Google, exactly as
+              people wrote them.
+            </p>
+            <div className="mt-8">
+              <TextAnchor href={site.social.google} external>
+                Read our reviews on Google
+              </TextAnchor>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 09 — Real Talk */}
+      {featured ? (
+        <section className="theme-light pb-[clamp(4.5rem,3rem+7vw,9.5rem)]">
+          <div className="shell">
+            <div className="border-t border-foreground pt-10 lg:grid lg:grid-cols-12 lg:gap-8">
+              <Reveal className="lg:col-span-5">
+                <p className="eyebrow">Real Talk</p>
+                <h2 className="display-section mt-6">
+                  A little <em>real talk.</em>
+                </h2>
+                <Link {...storyPath(featured)} className="group mt-12 block">
+                  <p className="text-sm text-muted-foreground">Featured · {featured.category}</p>
+                  <h3 className="mt-3 font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] italic leading-tight transition-colors duration-300 group-hover:text-accent-text">
+                    {featured.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-muted-foreground">{featured.dek}</p>
+                  <span className="mt-6 inline-flex items-center gap-3 text-[0.9375rem] font-medium">
+                    Read the story <Arrow />
+                  </span>
+                </Link>
+              </Reveal>
+              <Reveal className="mt-14 lg:col-span-7 lg:mt-0" delay={120}>
+                <div className="border-b border-border">
+                  {secondary.map((s) => (
+                    <StoryRow key={s.slug} story={s} />
+                  ))}
+                </div>
+                <div className="mt-10">
+                  <TextLink to="/real-talk">Read more real talk</TextLink>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 10 — Social */}
+      <section className="theme-charcoal section-y">
+        <div className="shell grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="grid grid-cols-2 gap-4 lg:col-span-7 lg:gap-6">
+            <Reveal>
+              <Photo image={images.dressingRoom} className="aspect-[3/4]" sizes="(min-width: 1024px) 28vw, 50vw" />
+            </Reveal>
+            <Reveal className="mt-12 lg:mt-20" delay={120}>
+              <Photo image={images.faceoff} className="aspect-[3/4]" imgClassName="object-top" sizes="(min-width: 1024px) 28vw, 50vw" />
+            </Reveal>
+          </div>
+          <Reveal className="lg:col-span-4 lg:col-start-9" delay={160}>
+            <p className="eyebrow">Everyday life</p>
+            <h2 className="display-section mt-6">
+              Come along <em>for the ride.</em>
+            </h2>
+            <div className="mt-8 space-y-5 text-muted-foreground">
+              <p>
+                Most days, you’ll find us somewhere between a showing, a community event, a lawn that
+                needs cutting and whatever else the day throws at us.
+              </p>
+              <p>
+                If you want to see what we’re up to, you’ll usually find us on Facebook
+                {site.social.instagram ? " and Instagram" : ""}.
+              </p>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ActionAnchor href={site.social.facebook} external>
+                Follow on Facebook
+              </ActionAnchor>
+              {site.social.instagram ? (
+                <ActionAnchor href={site.social.instagram} external variant="outline">
+                  Follow on Instagram
+                </ActionAnchor>
+              ) : null}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 11 — Closing */}
+      <ClosingInvite />
+    </>
   );
 }

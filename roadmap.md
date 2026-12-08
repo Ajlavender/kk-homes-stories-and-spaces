@@ -1,0 +1,16 @@
+# Roadmap
+
+## Done
+- Public site: all pages, shared header/footer, stories, saved contact form, legal pages, tests
+
+## Open (waiting on the owner)
+- Kate: photo, full name, bio — needs files/details from the team
+- Logo on a clear background — needs file
+- Instagram profile links — needs addresses
+- Approved testimonials and matched before/after photos — needs content and permission
+- Confirmed, current fundraising total — needs confirmation
+- Brokerage sign-off on wording and legal pages — needs their review
+- Owner email alerts for new inquiries — needs a verified email domain
+- HighLevel connection — needs account access
+- Sitemap and canonical addresses — needs the public site address (publish / domain)
+- Kate's private editing area — next build, on request

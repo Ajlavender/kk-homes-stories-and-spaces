@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as BuyingRouteImport } from './routes/buying'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HowWeWorkRouteImport } from './routes/how-we-work'
+import { Route as OurTeamRouteImport } from './routes/our-team'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as RealEstateRouteImport } from './routes/real-estate'
+import { Route as SellingRouteImport } from './routes/selling'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
+import { Route as OurCommunityIndexRouteImport } from './routes/our-community.index'
+import { Route as OurCommunitySlugRouteImport } from './routes/our-community.$slug'
+import { Route as RealTalkIndexRouteImport } from './routes/real-talk.index'
+import { Route as RealTalkSlugRouteImport } from './routes/real-talk.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuyingRoute = BuyingRouteImport.update({
+  id: '/buying',
+  path: '/buying',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowWeWorkRoute = HowWeWorkRouteImport.update({
+  id: '/how-we-work',
+  path: '/how-we-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurTeamRoute = OurTeamRouteImport.update({
+  id: '/our-team',
+  path: '/our-team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesRoute = PropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealEstateRoute = RealEstateRouteImport.update({
+  id: '/real-estate',
+  path: '/real-estate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellingRoute = SellingRouteImport.update({
+  id: '/selling',
+  path: '/selling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurCommunityIndexRoute = OurCommunityIndexRouteImport.update({
+  id: '/our-community/',
+  path: '/our-community/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurCommunitySlugRoute = OurCommunitySlugRouteImport.update({
+  id: '/our-community/$slug',
+  path: '/our-community/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealTalkIndexRoute = RealTalkIndexRouteImport.update({
+  id: '/real-talk/',
+  path: '/real-talk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealTalkSlugRoute = RealTalkSlugRouteImport.update({
+  id: '/real-talk/$slug',
+  path: '/real-talk/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/buying': typeof BuyingRoute
+  '/contact': typeof ContactRoute
+  '/how-we-work': typeof HowWeWorkRoute
+  '/our-team': typeof OurTeamRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/properties': typeof PropertiesRoute
+  '/real-estate': typeof RealEstateRoute
+  '/selling': typeof SellingRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/our-community/$slug': typeof OurCommunitySlugRoute
+  '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/our-community/': typeof OurCommunityIndexRoute
+  '/real-talk/': typeof RealTalkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/buying': typeof BuyingRoute
+  '/contact': typeof ContactRoute
+  '/how-we-work': typeof HowWeWorkRoute
+  '/our-team': typeof OurTeamRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/properties': typeof PropertiesRoute
+  '/real-estate': typeof RealEstateRoute
+  '/selling': typeof SellingRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/our-community/$slug': typeof OurCommunitySlugRoute
+  '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/our-community': typeof OurCommunityIndexRoute
+  '/real-talk': typeof RealTalkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/buying': typeof BuyingRoute
+  '/contact': typeof ContactRoute
+  '/how-we-work': typeof HowWeWorkRoute
+  '/our-team': typeof OurTeamRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/properties': typeof PropertiesRoute
+  '/real-estate': typeof RealEstateRoute
+  '/selling': typeof SellingRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/our-community/$slug': typeof OurCommunitySlugRoute
+  '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/our-community/': typeof OurCommunityIndexRoute
+  '/real-talk/': typeof RealTalkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accessibility'
+    | '/buying'
+    | '/contact'
+    | '/how-we-work'
+    | '/our-team'
+    | '/privacy-policy'
+    | '/properties'
+    | '/real-estate'
+    | '/selling'
+    | '/terms-of-use'
+    | '/our-community/$slug'
+    | '/real-talk/$slug'
+    | '/our-community/'
+    | '/real-talk/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accessibility'
+    | '/buying'
+    | '/contact'
+    | '/how-we-work'
+    | '/our-team'
+    | '/privacy-policy'
+    | '/properties'
+    | '/real-estate'
+    | '/selling'
+    | '/terms-of-use'
+    | '/our-community/$slug'
+    | '/real-talk/$slug'
+    | '/our-community'
+    | '/real-talk'
+  id:
+    | '__root__'
+    | '/'
+    | '/accessibility'
+    | '/buying'
+    | '/contact'
+    | '/how-we-work'
+    | '/our-team'
+    | '/privacy-policy'
+    | '/properties'
+    | '/real-estate'
+    | '/selling'
+    | '/terms-of-use'
+    | '/our-community/$slug'
+    | '/real-talk/$slug'
+    | '/our-community/'
+    | '/real-talk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessibilityRoute: typeof AccessibilityRoute
+  BuyingRoute: typeof BuyingRoute
+  ContactRoute: typeof ContactRoute
+  HowWeWorkRoute: typeof HowWeWorkRoute
+  OurTeamRoute: typeof OurTeamRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PropertiesRoute: typeof PropertiesRoute
+  RealEstateRoute: typeof RealEstateRoute
+  SellingRoute: typeof SellingRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
+  OurCommunitySlugRoute: typeof OurCommunitySlugRoute
+  RealTalkSlugRoute: typeof RealTalkSlugRoute
+  OurCommunityIndexRoute: typeof OurCommunityIndexRoute
+  RealTalkIndexRoute: typeof RealTalkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buying': {
+      id: '/buying'
+      path: '/buying'
+      fullPath: '/buying'
+      preLoaderRoute: typeof BuyingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-we-work': {
+      id: '/how-we-work'
+      path: '/how-we-work'
+      fullPath: '/how-we-work'
+      preLoaderRoute: typeof HowWeWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-team': {
+      id: '/our-team'
+      path: '/our-team'
+      fullPath: '/our-team'
+      preLoaderRoute: typeof OurTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties': {
+      id: '/properties'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/real-estate': {
+      id: '/real-estate'
+      path: '/real-estate'
+      fullPath: '/real-estate'
+      preLoaderRoute: typeof RealEstateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/selling': {
+      id: '/selling'
+      path: '/selling'
+      fullPath: '/selling'
+      preLoaderRoute: typeof SellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-community/': {
+      id: '/our-community/'
+      path: '/our-community'
+      fullPath: '/our-community/'
+      preLoaderRoute: typeof OurCommunityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-community/$slug': {
+      id: '/our-community/$slug'
+      path: '/our-community/$slug'
+      fullPath: '/our-community/$slug'
+      preLoaderRoute: typeof OurCommunitySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/real-talk/': {
+      id: '/real-talk/'
+      path: '/real-talk'
+      fullPath: '/real-talk/'
+      preLoaderRoute: typeof RealTalkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/real-talk/$slug': {
+      id: '/real-talk/$slug'
+      path: '/real-talk/$slug'
+      fullPath: '/real-talk/$slug'
+      preLoaderRoute: typeof RealTalkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessibilityRoute: AccessibilityRoute,
+  BuyingRoute: BuyingRoute,
+  ContactRoute: ContactRoute,
+  HowWeWorkRoute: HowWeWorkRoute,
+  OurTeamRoute: OurTeamRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PropertiesRoute: PropertiesRoute,
+  RealEstateRoute: RealEstateRoute,
+  SellingRoute: SellingRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
+  OurCommunitySlugRoute: OurCommunitySlugRoute,
+  RealTalkSlugRoute: RealTalkSlugRoute,
+  OurCommunityIndexRoute: OurCommunityIndexRoute,
+  RealTalkIndexRoute: RealTalkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
