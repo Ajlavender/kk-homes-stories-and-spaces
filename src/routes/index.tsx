@@ -168,7 +168,7 @@ function Home() {
                         loading="lazy"
                         decoding="async"
                         sizes="(min-width: 768px) 30vw, 100vw"
-                        className={`h-full w-full object-cover grayscale ${m.cardFrame ?? "object-top"}`}
+                        className={`h-full w-full object-cover grayscale transition-[filter] duration-700 group-hover:grayscale-0 group-focus-visible:grayscale-0 motion-reduce:transition-none ${m.cardFrame ?? "object-top"}`}
                       />
                     ) : null}
                   </div>
