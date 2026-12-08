@@ -41,11 +41,11 @@ export type Area = {
 
 const brokerage = site.brokerage;
 
-function sharedFaqs(name: string, others: string): AreaFaq[] {
+function sharedFaqs(name: string, alongside: string): AreaFaq[] {
   return [
     {
       q: `Do Kevin and Levi work with buyers and sellers in ${name}?`,
-      a: `Yes. Kevin Kingma and Levi Kap are Sales Representatives with ${brokerage}, and ${name} is part of the area they work in, along with ${others} and Middlesex County.`,
+      a: `Yes. Kevin Kingma and Levi Kap are Sales Representatives with ${brokerage}, and ${name} is part of the area they work in, ${alongside}.`,
       link: { to: "/our-team", label: "Meet the team" },
     },
     {
@@ -92,7 +92,7 @@ const all: Area[] = [
       link: { to: "/contact", label: "All the ways to reach us" },
     },
     faqs: [
-      ...sharedFaqs("Mount Brydges", "Strathroy, London"),
+      ...sharedFaqs("Mount Brydges", "along with Strathroy, London and Middlesex County"),
       {
         q: "Where is the K&K Real Estate Team office?",
         a: `At ${brokerage}, ${site.office.street}, ${site.office.locality}, ${site.office.regionName}. The office number is ${site.brokeragePhone}.`,
@@ -124,7 +124,7 @@ const all: Area[] = [
       link: { to: "/how-we-work", label: "Watch the work videos" },
     },
     faqs: [
-      ...sharedFaqs("Strathroy", "Mount Brydges, London"),
+      ...sharedFaqs("Strathroy", "along with Mount Brydges, London and Middlesex County"),
       {
         q: "Have you done hands-on work at homes in Strathroy?",
         a: "Yes. In July 2026 we cut the grass back off two flagstone walkways at a client’s home in Strathroy, lifted the sod and swept the stone clean. The timelapse is with our other work videos.",
@@ -156,11 +156,43 @@ const all: Area[] = [
       link: { to: "/our-community", label: "More about our community" },
     },
     faqs: [
-      ...sharedFaqs("London", "Mount Brydges, Strathroy"),
+      ...sharedFaqs("London", "along with Mount Brydges, Strathroy and Middlesex County"),
       {
         q: "Do you only work in small towns?",
         a: "No. We work across London as well as Mount Brydges, Strathroy and Middlesex County. It’s the same team and the same way of working wherever the house is.",
         link: { to: "/contact", label: "Get in touch" },
+      },
+    ],
+  },
+  {
+    slug: "middlesex-county",
+    status: "published",
+    name: "Middlesex County",
+    place: "Middlesex County, Ontario",
+    metaTitle: "Middlesex County Real Estate: Buying & Selling with K&K",
+    metaDescription:
+      "Buying or selling a home in Middlesex County, Ontario? Kevin Kingma and Levi Kap of Platinum Key Realty Inc., Brokerage work across the county, hands-on.",
+    headline: "The whole county is our backyard.",
+    intro: [
+      "Mount Brydges and Strathroy are both in Middlesex County, and so is a lot of our work in between. In town or down a gravel road, it’s the same team and the same way of doing things.",
+    ],
+    blurb: "The towns, the villages and the roads in between.",
+    image: images.kevinSold,
+    local: {
+      eyebrow: "Around the county",
+      title: "More than a decade of driveways.",
+      body: [
+        "Kevin has been selling real estate around Middlesex County for more than a decade, and most of his work comes from people who have worked with him before or heard about him from someone who has.",
+        "Before that he spent sixteen years in construction. It’s why he tends to notice the light that’s out before he notices the listing price.",
+      ],
+      link: { to: "/our-team", label: "Meet Kevin, Levi and Kate" },
+    },
+    faqs: [
+      ...sharedFaqs("Middlesex County", "including Mount Brydges and Strathroy, as well as London next door"),
+      {
+        q: "Which Middlesex County communities do you work in?",
+        a: "Mount Brydges, where our office is, and Strathroy both have their own pages here. For anywhere else in the county, ask. We’ll tell you honestly whether we’re the right people for it.",
+        link: { to: "/contact", label: "Ask us" },
       },
     ],
   },

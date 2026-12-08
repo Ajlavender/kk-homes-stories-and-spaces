@@ -182,7 +182,7 @@ function AreaPage() {
             }
           >
             <p className="text-muted-foreground">
-              And across the rest of {site.serviceArea[3]}.{" "}
+              {name === site.serviceArea[3] ? null : <>And across the rest of {site.serviceArea[3]}. </>}
               <Link to="/service-areas" className="underline underline-offset-4 hover:text-foreground">
                 All service areas
               </Link>

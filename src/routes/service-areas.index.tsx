@@ -10,7 +10,7 @@ import { jsonLd, seo, teamLd } from "@/lib/seo";
 export const Route = createFileRoute("/service-areas/")({
   head: () => ({
     meta: seo({
-      title: "Service Areas: Mount Brydges, Strathroy & London | K&K",
+      title: "Service Areas: Mount Brydges, Strathroy, London & Middlesex | K&K",
       description:
         "Where K&K Real Estate Team works: Mount Brydges, Strathroy, London and Middlesex County. Kevin Kingma and Levi Kap, Platinum Key Realty Inc., Brokerage.",
     }),
@@ -58,14 +58,14 @@ function ServiceAreas() {
       <section className="theme-charcoal section-y">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
-            <p className="eyebrow">The rest of {site.serviceArea[3]}</p>
+            <p className="eyebrow">Not on the list?</p>
             <h2 className="display-section mt-6">
               Somewhere <em>in between?</em>
             </h2>
           </Reveal>
           <Reveal className="space-y-5 text-muted-foreground lg:col-span-5 lg:col-start-8" delay={120}>
             <p className="lede text-foreground">
-              We work across the rest of {site.serviceArea[3]} too, not only the three places above.
+              If your place sits between these, or a little past them, it’s worth asking.
             </p>
             <p>
               Tell us where you are and what you’re thinking about. If we’re not the right people for

@@ -7,6 +7,11 @@ import { routeTree } from "@/routeTree.gen";
 import { areas, getArea } from "./areas";
 
 describe("Service areas", () => {
+  it("has a page for Middlesex County as a whole", () => {
+    expect(getArea("middlesex-county")?.status).toBe("published");
+    expect(getArea("middlesex-county")?.name).toBe("Middlesex County");
+  });
+
   it("has a page for Strathroy, Mount Brydges and London", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     for (const slug of ["strathroy", "mount-brydges", "london"]) {
