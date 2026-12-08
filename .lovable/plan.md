@@ -14,7 +14,7 @@ If Google is ever unreachable, the site keeps showing the last reviews it saved.
 
 ## How it works for now (public listing)
 
-- The site reads the public Google listing "Kevin Kingma & Levi Kap – Platinum Key Realty Inc." (22477 Adelaide Rd, Mount Brydges). If that is not the listing your link points to, tell me and I will switch it before building.
+- The site reads the public Google listing "Kevin Kingma & Levi Kap – Platinum Key Realty Inc." (22477 Adelaide Rd, Mount Brydges). You confirmed this is the right listing.
 - Google provides five reviews at a time for a public listing, and Google chooses which five. The carousel shows those.
 - The site checks Google once a day and saves the result, so pages load fast and visitors never wait on Google.
 - As Google rotates its five, earlier ones stay in the carousel for up to 30 days, so it can grow beyond five. Google's terms do not allow keeping them longer than that through this route.
