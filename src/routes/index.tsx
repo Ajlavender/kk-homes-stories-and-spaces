@@ -9,7 +9,7 @@ import {
   Photo,
   Reveal,
   SectionHeader,
-  TearAway,
+  DoorReveal,
   TextAnchor,
   TextLink,
 } from "@/components/site/primitives";
@@ -88,8 +88,8 @@ function Home() {
 
   return (
     <>
-      {/* 01 — Opening, which tears away to uncover 02 — Introduction */}
-      <TearAway
+      {/* 01 — Opening, which opens like a door to uncover 02 — Introduction */}
+      <DoorReveal
         underClassName="theme-light"
         top={
           <section className="theme-dark relative overflow-hidden lg:min-h-[100svh]">

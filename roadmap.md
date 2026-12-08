@@ -5,6 +5,7 @@
 - Google reviews carousel on Home, Buying and Selling (five reviews Google shares publicly, refreshed daily)
 - Work videos on Home and How We Work
 - Final polish pass: motion, home page order, consistent section headings
+- Home opening: left-hinged door reveal, verified scrolling, keyboard access and ordinary-scroll fallbacks
 
 ## Open (waiting on the owner)
 - Kate: photo, full name, bio — needs files/details from the team

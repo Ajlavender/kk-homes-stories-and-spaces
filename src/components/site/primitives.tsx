@@ -64,13 +64,8 @@ export function Reveal({
   );
 }
 
-/**
- * The home page opening: `top` is a printed page that tears away to uncover
- * `under`. On large screens `top` holds still while the torn edge follows the
- * scroll; the CSS decides when that applies, so this only reports how far the
- * tear has travelled. Both parts are ordinary sections in reading order.
- */
-export function TearAway({
+/** The opening swings on a left-hand hinge; CSS enables pinning only when it fits. */
+export function DoorReveal({
   top,
   under,
   underClassName,
@@ -81,49 +76,58 @@ export function TearAway({
 }) {
   const root = useRef<HTMLDivElement>(null);
   const hold = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const beneath = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
     const spacer = hold.current;
-    if (!el || !spacer) return;
+    const door = sheet.current;
+    const next = beneath.current;
+    if (!el || !spacer || !door || !next) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
     const update = () => {
       frame = 0;
-      // Only hold the opening still if all of it fits on the screen.
-      const page = el.querySelector<HTMLElement>(".tear-sheet > *");
+      const page = door.firstElementChild;
       el.toggleAttribute("data-flat", !!page && page.scrollHeight > window.innerHeight + 2);
-      // The spacer only has height where the pinned tear is in use.
-      const run = spacer.offsetHeight;
+      const run = motion.matches ? spacer.offsetHeight : 0;
       const progress = run ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / run)) : 0;
-      el.style.setProperty("--tear", progress.toFixed(4));
-      el.toggleAttribute("data-torn", progress >= 1);
+      el.style.setProperty("--door", progress.toFixed(4));
+      el.toggleAttribute("data-open", run > 0 && progress >= 1);
+      door.inert = run > 0 && progress >= 1;
+      next.inert = run > 0 && progress < 1;
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    const observer = new ResizeObserver(queue);
+    if (door.firstElementChild) observer.observe(door.firstElementChild);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
+    motion.addEventListener("change", queue);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
+      motion.removeEventListener("change", queue);
+      door.inert = false;
+      next.inert = false;
     };
   }, []);
 
   return (
-    <div ref={root} className="tear">
-      <div className="tear-top-track">
-        <div className="tear-top">
-          <div aria-hidden="true" className="tear-rim">
-            <span />
-          </div>
-          <div className="tear-sheet">{top}</div>
+    <div ref={root} className="door-reveal">
+      <div className="door-top-track">
+        <div className="door-stage">
+          <div ref={sheet} className="door-sheet">{top}</div>
         </div>
       </div>
-      <div className="tear-under-track">
-        <div className={cn("tear-under", underClassName)}>{under}</div>
-        <div ref={hold} aria-hidden="true" className="tear-hold" />
+      <div className="door-under-track">
+        <div ref={beneath} className={cn("door-under", underClassName)}>{under}</div>
+        <div ref={hold} aria-hidden="true" className="door-hold" />
       </div>
     </div>
   );
