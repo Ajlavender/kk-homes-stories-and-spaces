@@ -12,7 +12,7 @@ import {
 } from "@/components/site/primitives";
 import { Golf2026 } from "@/components/site/Golf2026";
 import { Reviews, reviewsQuery } from "@/components/site/Reviews";
-import { WorkTimelapse } from "@/components/site/WorkTimelapse";
+import { WorkReels } from "@/components/site/WorkReels";
 import { StoryRow } from "@/components/site/StoryList";
 import { images } from "@/content/images";
 import { impact, site } from "@/content/site";
@@ -242,7 +242,7 @@ function Home() {
             Kevin, tool belt on. A saw in one hand and a sold sign in the other.
           </figcaption>
         </Reveal>
-        <WorkTimelapse id="home-timelapse" className="shell mt-20 lg:mt-28" />
+        <WorkReels id="home-work-reels" className="shell mt-20 lg:mt-28" />
       </section>
 
       {/* In their words — Google reviews, exactly as written */}
