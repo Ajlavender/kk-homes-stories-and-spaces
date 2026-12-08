@@ -1,6 +1,6 @@
 import type { SyntheticEvent } from "react";
 
-import { Reveal, TextAnchor } from "./primitives";
+import { Reveal, SectionHeader, TextAnchor } from "./primitives";
 import { workReels } from "@/content/images";
 import { site } from "@/content/site";
 
@@ -19,21 +19,21 @@ function pauseOthers(e: SyntheticEvent<HTMLVideoElement>) {
 export function WorkReels({ id = "work-reels", className = "" }: { id?: string; className?: string }) {
   return (
     <div className={className}>
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <Reveal className="lg:col-span-7">
-          <p className="eyebrow">On the tools</p>
-          <h2 id={id} className="display-section mt-6">
+      <SectionHeader
+        id={id}
+        eyebrow="On the tools"
+        title={
+          <>
             Before the photographer <em>shows up.</em>
-          </h2>
-        </Reveal>
-        <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
-          <p className="text-muted-foreground">
-            Clips from our own page of jobs we’ve taken on at clients’ homes. Walkways cut back, decks
-            and patios washed, a workshop’s siding cleaned up. It’s not glamorous, but it’s part of the
-            job.
-          </p>
-        </Reveal>
-      </div>
+          </>
+        }
+      >
+        <p className="text-muted-foreground">
+          Clips from our own page of jobs we’ve taken on at clients’ homes. Walkways cut back, decks
+          and patios washed, a workshop’s siding cleaned up. It’s not glamorous, but it’s part of the
+          job.
+        </p>
+      </SectionHeader>
 
       <ul
         aria-label="Videos of the team at work"
@@ -42,7 +42,7 @@ export function WorkReels({ id = "work-reels", className = "" }: { id?: string; 
         {workReels.map((v, i) => (
           <Reveal as="li" key={v.slug} delay={i * 90} className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-auto">
             <figure>
-              <div className="overflow-hidden border border-border bg-muted">
+              <div className="photo-frame overflow-hidden border border-border bg-muted">
                 <video
                   className="block aspect-[9/16] h-auto w-full object-cover"
                   controls

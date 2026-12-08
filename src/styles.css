@@ -256,37 +256,221 @@
   padding-inline: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
 }
 @utility section-y {
-  padding-block: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+  padding-block: clamp(4rem, 2.6rem + 7vw, 9.5rem);
 }
 
-/* Gentle reveal; armed by JS only for content below the fold. */
+/* ---------------------------------------------------------------------
+   Motion. Slow, quiet and deliberate; everything below is switched off for
+   visitors who ask for less motion.
+   --------------------------------------------------------------------- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arrival: armed by JS only for content that starts below the fold. */
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Photos uncover with a soft wipe and ease back from slightly zoomed. */
+.reveal-in .photo-frame {
+  clip-path: inset(0);
+  transition: clip-path 1.25s var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-in .photo-frame > img {
+  transition: transform 1.9s var(--ease-soft), filter 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms), 0ms;
+}
+
+/* Headlines rise line by line from behind an edge. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.1em 0.2em;
+  margin: -0.08em -0.1em -0.2em;
+}
+.split-word > span {
+  display: inline-block;
+}
+.reveal-in .split-word > span {
+  transition: transform 1s var(--ease-soft);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--line, 0) * 110ms);
+}
+
+/* A drawn line (the play on the rink diagram). */
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.reveal-in .draw-line {
+  transition: stroke-dashoffset 0.75s ease-in-out;
+  transition-delay: calc(0.35s + var(--step, 0) * 0.6s);
+}
+.reveal-in .draw-dot {
+  transition: opacity 0.5s ease;
+  transition-delay: calc(0.2s + var(--step, 0) * 0.6s);
+}
+
+/* Armed states come last so they win while any wrapper is still waiting. */
 .reveal-armed {
   opacity: 0;
   transform: translateY(18px);
 }
-.reveal-in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.8s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
+.reveal-armed .photo-frame {
+  clip-path: inset(0 0 100% 0);
 }
+.reveal-armed .photo-frame > img {
+  transform: scale(1.08);
+}
+.reveal-armed .split-word > span {
+  transform: translateY(115%);
+}
+.reveal-armed .draw-line {
+  stroke-dashoffset: 1;
+}
+.reveal-armed .draw-dot {
+  opacity: 0;
+}
+
 @keyframes hero-rise {
   from { opacity: 0.001; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 .hero-rise {
-  animation: hero-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  animation: hero-rise 0.9s var(--ease-out) both;
+}
+/* Opening photos settle on arrival. */
+@keyframes hero-settle {
+  from { transform: scale(1.07); }
+  to { transform: none; }
+}
+.hero-settle {
+  animation: hero-settle 2.6s var(--ease-soft) both;
+}
+/* The home page photo drifts a little as it scrolls away. */
+@keyframes hero-drift {
+  to { transform: translateY(3%) scale(1.08); }
+}
+@supports (animation-timeline: scroll()) {
+  .hero-drift {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
 }
 @keyframes menu-item {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 .menu-item {
-  animation: menu-item 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  animation: menu-item 0.5s var(--ease-out) both;
 }
+
+/* Moving between pages: a soft cross-fade; the top bar stays put. */
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+}
+::view-transition-old(root) {
+  animation: page-out 0.22s ease both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.5s ease 0.08s both;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal-armed { opacity: 1; transform: none; }
-  .reveal-in, .hero-rise, .menu-item { animation: none; transition: none; }
+  .reveal-armed .photo-frame { clip-path: none; }
+  .reveal-armed .photo-frame > img,
+  .reveal-armed .split-word > span { transform: none; }
+  .reveal-armed .draw-line { stroke-dashoffset: 0; }
+  .reveal-armed .draw-dot { opacity: 1; }
+  .reveal-in,
+  .reveal-in *,
+  .hero-rise,
+  .hero-settle,
+  .hero-drift,
+  .menu-item { animation: none; transition: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Links that jump to a spot on a page land clear of the top bar. */
+main [id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Text links: a faint line that redraws in full on hover. */
+@utility link-line {
+  position: relative;
+  padding-bottom: 0.3rem;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+  }
+  &::before {
+    opacity: 0.35;
+  }
+  &::after {
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.55s var(--ease-soft);
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+/* Top-bar links: the line draws in on hover and stays for the current page. */
+@utility nav-line {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.125rem;
+    height: 1px;
+    background: var(--accent-text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-soft);
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
 }
 
 /* Sideways-scrolling tracks keep their scroll, without the bar. */

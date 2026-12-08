@@ -5,8 +5,10 @@ import {
   ActionLink,
   Arrow,
   ClosingInvite,
+  CountUp,
   Photo,
   Reveal,
+  SectionHeader,
   TextAnchor,
   TextLink,
 } from "@/components/site/primitives";
@@ -80,7 +82,7 @@ function Home() {
           <Photo
             image={images.shovels}
             priority
-            className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
+            className="hero-drift aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full"
             imgClassName="object-[50%_30%]"
             sizes="(min-width: 1024px) 56vw, 100vw"
           />
@@ -146,12 +148,15 @@ function Home() {
       {/* 03 — The people */}
       <section className="theme-light pb-[clamp(4.5rem,3rem+7vw,9.5rem)]">
         <div className="shell">
-          <Reveal className="border-t border-border pt-12 lg:grid lg:grid-cols-12 lg:gap-8">
-            <p className="eyebrow lg:col-span-3 lg:pt-3">The people behind K&amp;K</p>
-            <h2 className="display-section mt-6 lg:col-span-9 lg:mt-0">
-              It’s about the we. <em>Not the me.</em>
-            </h2>
-          </Reveal>
+          <SectionHeader
+            className="border-t border-border pt-12 lg:pt-16"
+            eyebrow={<>The people behind K&amp;K</>}
+            title={
+              <>
+                It’s about the we. <em>Not the me.</em>
+              </>
+            }
+          />
 
           <ul className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6 lg:mt-20 lg:gap-8">
             {team.map((m, i) => (
@@ -161,7 +166,7 @@ function Home() {
                   hash={m.slug}
                   className="group flex h-full flex-col border border-border border-t-2 border-t-accent-text bg-card text-card-foreground shadow-card transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  <div className="aspect-[4/5] overflow-hidden bg-muted">
+                  <div className="photo-frame aspect-[4/5] overflow-hidden bg-muted">
                     {m.image ? (
                       <img
                         src={m.image.src}
@@ -242,11 +247,33 @@ function Home() {
             Kevin, tool belt on. A saw in one hand and a sold sign in the other.
           </figcaption>
         </Reveal>
-        <WorkReels id="home-work-reels" className="shell mt-20 lg:mt-28" />
+      </section>
+
+      {/* The work, on camera */}
+      <section className="theme-charcoal section-y" aria-labelledby="home-work-reels">
+        <WorkReels id="home-work-reels" className="shell" />
       </section>
 
       {/* In their words — Google reviews, exactly as written */}
-      <Reviews id="home-reviews" />
+      <Reviews
+        id="home-reviews"
+        title={
+          <>
+            The best part of this business is <em>the people.</em>
+          </>
+        }
+        intro={
+          <>
+            <p className="lede">
+              A lot of our work comes from referrals: someone we helped telling someone they know.
+            </p>
+            <p className="text-muted-foreground">
+              We’d rather you hear it from them than from us. Our reviews are on Google, exactly as
+              people wrote them.
+            </p>
+          </>
+        }
+      />
 
       {/* 05 — Philosophy */}
       <section className="theme-purple section-y">
@@ -294,7 +321,9 @@ function Home() {
           <dl className="mt-16 grid gap-x-8 border-t border-foreground sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
             {communityFigures.map((f, i) => (
               <Reveal key={f.label} delay={i * 80} className="border-b border-border py-8 lg:border-b-0">
-                <dt className="font-display text-[clamp(2.25rem,1.5rem+1.4vw,3rem)] leading-none">{f.value}</dt>
+                <dt className="font-display text-[clamp(2.25rem,1.5rem+1.4vw,3rem)] leading-none">
+                  <CountUp value={f.value} />
+                </dt>
                 <dd className="mt-4 text-[0.9375rem] text-muted-foreground">{f.label}</dd>
               </Reveal>
             ))}
@@ -338,17 +367,18 @@ function Home() {
       {/* 07 — Real estate */}
       <section className="theme-charcoal section-y">
         <div className="shell">
-          <Reveal className="lg:grid lg:grid-cols-12 lg:gap-8">
-            <p className="eyebrow lg:col-span-3 lg:pt-3">Real estate</p>
-            <div className="mt-6 lg:col-span-9 lg:mt-0">
-              <h2 className="display-section">
+          <SectionHeader
+            eyebrow="Real estate"
+            title={
+              <>
                 When it’s time to <em>make a move.</em>
-              </h2>
-              <p className="mt-8 max-w-xl text-muted-foreground">
-                No pressure and no pitch. When you’re ready, here’s where to start.
-              </p>
-            </div>
-          </Reveal>
+              </>
+            }
+          >
+            <p className="text-muted-foreground">
+              No pressure and no pitch. When you’re ready, here’s where to start.
+            </p>
+          </SectionHeader>
           <ul className="mt-14 border-b border-border lg:mt-20">
             {pathways.map((p, i) => (
               <Reveal as="li" key={p.to} delay={i * 90}>
@@ -370,32 +400,6 @@ function Home() {
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* 08 — Reputation */}
-      <section className="theme-light section-y">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-7">
-            <p className="eyebrow">In their words</p>
-            <h2 className="display-section mt-6">
-              The best part of this business is <em>the people.</em>
-            </h2>
-          </Reveal>
-          <Reveal className="lg:col-span-4 lg:col-start-9 lg:pt-10" delay={120}>
-            <p className="lede">
-              A lot of our work comes from referrals: someone we helped telling someone they know.
-            </p>
-            <p className="mt-5 text-muted-foreground">
-              We’d rather you hear it from them than from us. Our reviews are on Google, exactly as
-              people wrote them.
-            </p>
-            <div className="mt-8">
-              <TextAnchor href={site.social.google} external>
-                Read our reviews on Google
-              </TextAnchor>
-            </div>
-          </Reveal>
         </div>
       </section>
 

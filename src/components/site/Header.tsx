@@ -37,10 +37,25 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const y = window.scrollY;
+        setScrolled(y > 24);
+        // Tuck away while reading down the page; come back on the first scroll up.
+        if (y < 480 || y < last - 4) setTucked(false);
+        else if (y > last + 4) setTucked(true);
+        last = y;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -51,7 +66,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "theme-dark fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500",
+        "site-header theme-dark fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,translate] duration-500 focus-within:translate-y-0 motion-reduce:transition-none",
+        tucked && !open && "-translate-y-full",
         scrolled ? "border-border bg-obsidian/95 backdrop-blur-sm" : "border-transparent bg-transparent",
       )}
     >
@@ -69,9 +85,9 @@ export function Header() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="relative py-2 text-[0.875rem] font-medium tracking-wide text-foreground/85 transition-colors hover:text-foreground"
+                  className="nav-line py-2 text-[0.875rem] font-medium tracking-wide text-foreground/85 transition-colors hover:text-foreground"
                   activeProps={{
-                    className: "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-accent-text",
+                    className: "text-foreground",
                     "aria-current": "page",
                   }}
                 >

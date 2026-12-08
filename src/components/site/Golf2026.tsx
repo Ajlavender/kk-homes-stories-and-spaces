@@ -1,4 +1,4 @@
-import { Photo, Reveal, TextAnchor } from "./primitives";
+import { Photo, Reveal, SectionHeader, TextAnchor } from "./primitives";
 import { images, videos } from "@/content/images";
 import { impact } from "@/content/site";
 
@@ -7,21 +7,21 @@ export function Golf2026({ id = "golf-2026", className = "theme-charcoal" }: { i
   return (
     <section className={`${className} section-y`} aria-labelledby={id}>
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <Reveal className="lg:col-span-7">
-            <p className="eyebrow">Golf Fore Mental Health, 2026</p>
-            <h2 id={id} className="display-section mt-6">
+        <SectionHeader
+          id={id}
+          eyebrow="Golf Fore Mental Health, 2026"
+          title={
+            <>
               {impact.golf2026.value}, <em>one day on the course.</em>
-            </h2>
-          </Reveal>
-          <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
-            <p className="text-muted-foreground">
-              This year’s tournament raised {impact.golf2026.value} for CMHA Thames Valley Addiction
-              and Mental Health Services. Thank you to everyone who golfed, volunteered, sponsored
-              and showed up.
-            </p>
-          </Reveal>
-        </div>
+            </>
+          }
+        >
+          <p className="text-muted-foreground">
+            This year’s tournament raised {impact.golf2026.value} for CMHA Thames Valley Addiction
+            and Mental Health Services. Thank you to everyone who golfed, volunteered, sponsored
+            and showed up.
+          </p>
+        </SectionHeader>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal as="figure" className="lg:col-span-7">

@@ -1,5 +1,5 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Reveal, TextAnchor } from "./primitives";
 import { googleListing } from "@/content/site";
@@ -125,7 +125,11 @@ export function Reviews({
   id = "reviews",
   className = "theme-light",
   compact = false,
+  title,
+  intro,
 }: {
+  title?: ReactNode;
+  intro?: ReactNode;
   id?: string;
   className?: string;
   compact?: boolean;
@@ -226,8 +230,13 @@ export function Reviews({
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">In their words</p>
             <h2 id={id} className={`${compact ? "display-sub" : "display-section"} mt-6`}>
-              From the people <em>we’ve worked with.</em>
+              {title ?? (
+                <>
+                  From the people <em>we’ve worked with.</em>
+                </>
+              )}
             </h2>
+            {intro ? <div className="mt-8 max-w-xl space-y-5">{intro}</div> : null}
           </Reveal>
           <Reveal className="lg:col-span-5 lg:justify-self-end" delay={120}>
             {listing.rating !== null && listing.reviewCount !== null ? (

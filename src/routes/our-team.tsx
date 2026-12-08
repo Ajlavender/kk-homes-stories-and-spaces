@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ClosingInvite, PageHero, Photo, Reveal, TextAnchor, TextLink } from "@/components/site/primitives";
@@ -66,16 +67,31 @@ function Rink() {
         <path d="M180 522v18h40v-18" />
         <path d="M165 522a35 35 0 0 1 70 0" />
       </g>
-      <g fill="none" stroke="var(--accent-text)" strokeWidth="1.5">
+      {/* The play draws itself: Kate to Levi, Levi to Kevin, then the shot. */}
+      <mask id="rink-play" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600">
+        <g fill="none" stroke="white" strokeWidth="8" strokeLinecap="round">
+          <path className="draw-line" pathLength={1} style={{ "--step": 0 } as CSSProperties} d="M194 494 C 175 450, 155 410, 140 368" />
+          <path className="draw-line" pathLength={1} style={{ "--step": 1 } as CSSProperties} d="M142 343 C 170 300, 215 245, 247 202" />
+          <path className="draw-line" pathLength={1} style={{ "--step": 2 } as CSSProperties} d="M252 177 C 245 150, 228 115, 208 84" />
+        </g>
+      </mask>
+      <g fill="none" stroke="var(--accent-text)" strokeWidth="1.5" mask="url(#rink-play)">
         <path d="M194 494 C 175 450, 155 410, 140 368" strokeDasharray="5 6" />
         <path d="M142 343 C 170 300, 215 245, 247 202" strokeDasharray="5 6" />
         <path d="M252 177 C 245 150, 228 115, 208 84" />
-        <path d="M208 84l1 12M208 84l10.5 6" />
       </g>
+      <path
+        className="draw-dot"
+        style={{ "--step": 3 } as CSSProperties}
+        d="M208 84l1 12M208 84l10.5 6"
+        fill="none"
+        stroke="var(--accent-text)"
+        strokeWidth="1.5"
+      />
       <g fill="currentColor">
-        <circle cx="200" cy="506" r="7" />
-        <circle cx="135" cy="355" r="7" />
-        <circle cx="255" cy="190" r="7" />
+        <circle className="draw-dot" style={{ "--step": 0 } as CSSProperties} cx="200" cy="506" r="7" />
+        <circle className="draw-dot" style={{ "--step": 1 } as CSSProperties} cx="135" cy="355" r="7" />
+        <circle className="draw-dot" style={{ "--step": 2 } as CSSProperties} cx="255" cy="190" r="7" />
       </g>
       <g fill="currentColor" fontFamily="Inter, sans-serif" fontSize="13" letterSpacing="1.6">
         <text x="246" y="511">KATE</text>

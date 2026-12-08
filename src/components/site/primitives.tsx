@@ -1,12 +1,20 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+import { splitLines } from "@/lib/split-lines";
 import { cn } from "@/lib/utils";
 import type { SiteImage } from "@/content/images";
 import { telHref } from "@/content/site";
 import { team } from "@/content/team";
 
-/** Fades content up once, only if it started below the fold. Content is always in the HTML. */
+const HEADLINES = ".display-section, .display-hero, .display-page";
+
+/**
+ * The one way content arrives on the site. It fades up once, only if it started
+ * below the fold; headlines inside rise line by line and photos uncover with a
+ * soft wipe. Content is always in the HTML and shows at once for visitors who
+ * ask for less motion.
+ */
 export function Reveal({
   children,
   className,
@@ -26,6 +34,8 @@ export function Reveal({
     if (!el || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    const headlines = el.matches(HEADLINES) ? [el] : Array.from(el.querySelectorAll<HTMLElement>(HEADLINES));
+    headlines.forEach(splitLines);
     setState("armed");
     const io = new IntersectionObserver(
       (entries) => {
@@ -40,8 +50,7 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
-  const style: CSSProperties | undefined =
-    state === "in" && delay ? { transitionDelay: `${delay}ms` } : undefined;
+  const style = delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined;
 
   return (
     <Tag
@@ -52,6 +61,91 @@ export function Reveal({
     >
       {children}
     </Tag>
+  );
+}
+
+/**
+ * Counts up once to an approved figure when it scrolls into view. The exact
+ * approved text is what the page ships with, what it ends on and what screen
+ * readers hear.
+ */
+export function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [shown, setShown] = useState(value);
+
+  useEffect(() => {
+    const el = ref.current;
+    const match = /^(\D*)([\d,]+)(.*)$/.exec(value);
+    if (!el || !match || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+
+    const [, prefix = "", digits = "", suffix = ""] = match;
+    const target = Number(digits.replace(/,/g, ""));
+    const format = (n: number) => `${prefix}${Math.round(n).toLocaleString("en-CA")}${suffix}`;
+    let frame = 0;
+    setShown(format(0));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const started = performance.now();
+        const duration = 1600;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - started) / duration);
+          const eased = 1 - Math.pow(1 - t, 4);
+          setShown(t < 1 ? format(target * eased) : value);
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+      setShown(value);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className="relative inline-block tabular-nums">
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
+
+/** The standard opening of a section: small label, headline, and an optional note beside it. */
+export function SectionHeader({
+  eyebrow,
+  title,
+  id,
+  children,
+  className,
+}: {
+  eyebrow: ReactNode;
+  title: ReactNode;
+  id?: string;
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8", className)}>
+      <Reveal className="lg:col-span-7">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id={id} className="display-section mt-6">
+          {title}
+        </h2>
+      </Reveal>
+      {children ? (
+        <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
+          {children}
+        </Reveal>
+      ) : null}
+    </div>
   );
 }
 
@@ -71,7 +165,7 @@ export function Photo({
   alt?: string;
 }) {
   return (
-    <div className={cn("overflow-hidden bg-muted", className)}>
+    <div className={cn("photo-frame overflow-hidden bg-muted", className)}>
       <img
         src={image.src}
         alt={alt ?? image.alt}
@@ -81,7 +175,7 @@ export function Photo({
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : "auto"}
-        className={cn("h-full w-full object-cover", imgClassName)}
+        className={cn("h-full w-full object-cover", priority && "hero-settle", imgClassName)}
       />
     </div>
   );
@@ -152,7 +246,7 @@ export function ActionAnchor({
 }
 
 const textLinkClass =
-  "group inline-flex items-center gap-3 border-b border-current pb-1 text-[0.9375rem] font-medium tracking-wide text-foreground transition-colors duration-300 hover:text-accent-text";
+  "link-line group inline-flex items-center gap-3 text-[0.9375rem] font-medium tracking-wide text-foreground transition-colors duration-300 hover:text-accent-text";
 
 export function TextLink({ className, children, ...link }: { className?: string; children: ReactNode } & LinkProps) {
   return (
@@ -243,7 +337,7 @@ export function ClosingInvite({
   cta?: string;
 }) {
   return (
-    <section className="theme-dark section-y">
+    <section className="theme-dark section-y border-t border-border">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-7">
           <h2 className="display-hero">{title}</h2>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Arrow, ClosingInvite, PageHero, Photo, Reveal, TextAnchor, TextLink } from "@/components/site/primitives";
+import { Arrow, ClosingInvite, CountUp, PageHero, Photo, Reveal, TextAnchor, TextLink } from "@/components/site/primitives";
 import { StoryRow } from "@/components/site/StoryList";
 import { Golf2026 } from "@/components/site/Golf2026";
 import { images } from "@/content/images";
@@ -65,7 +65,7 @@ function Community() {
             <div className="theme-purple p-8 sm:p-12">
               <p className="eyebrow">Raised with our community</p>
               <p className="mt-6 font-display text-[clamp(2.5rem,1rem+3.2vw,4.25rem)] leading-none">
-                {impact.cmhaTotal.value}
+                <CountUp value={impact.cmhaTotal.value} />
               </p>
               <p className="mt-6 text-[1.0625rem]">
                 {impact.cmhaTotal.label.replace("raised with our community ", "")}.
