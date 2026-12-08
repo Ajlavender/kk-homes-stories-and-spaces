@@ -21,6 +21,8 @@ import workshopPoster from "@/assets/workshop-siding-wash-poster.webp.asset.json
 import workshopVideo from "@/assets/workshop-siding-wash.mp4.asset.json";
 import landscapingPoster from "@/assets/landscaping-timelapse-poster.webp.asset.json";
 import landscapingVideo from "@/assets/landscaping-timelapse.mp4.asset.json";
+import podcastDuoPoster from "@/assets/podcast-kevin-levi-poster.webp.asset.json";
+import podcastKevinPoster from "@/assets/podcast-kevin-poster.webp.asset.json";
 import golfVideo from "@/assets/golf-fore-mental-health-2026.mp4.asset.json";
 
 export type SiteImage = { src: string; width: number; height: number; alt: string };
@@ -172,5 +174,26 @@ export const workReels = [
     description:
       "A 49-second silent clip behind a brick house. Stained concrete steps and a patio under a gazebo are labelled “before”. The team power washes the concrete, leaving clean pale stripes as they go. It ends on the cleaned patio and walkway, labelled “after”.",
     sourceUrl: "https://www.facebook.com/reel/1689478952305403",
+  },
+] as const;
+
+// The team's appearances on the Realtor's Corner podcast, played from YouTube.
+// Only the first has a supplied transcript; quote nothing from the second.
+export const podcastEpisodes = [
+  {
+    id: "7XoMnimJ7ho",
+    show: "Realtor’s Corner",
+    guests: "Kevin and Levi",
+    title: "Let’s get real about real estate",
+    url: "https://www.youtube.com/watch?v=7XoMnimJ7ho",
+    poster: podcastDuoPoster.url,
+  },
+  {
+    id: "K1R3PMbNCLY",
+    show: "Realtor’s Corner",
+    guests: "Kevin",
+    title: "This ain’t no Selling Sunset fashion show",
+    url: "https://www.youtube.com/watch?v=K1R3PMbNCLY",
+    poster: podcastKevinPoster.url,
   },
 ] as const;

@@ -79,6 +79,11 @@ function Privacy() {
         information under its own privacy practices.
       </p>
       <p>
+        Our podcast episodes are played from YouTube. Nothing is loaded from YouTube until you press
+        play; after that, YouTube may set its own cookies and collect information under its own
+        privacy practices.
+      </p>
+      <p>
         Links to Facebook, Google, YouTube and the {site.brokerage} website take you to services with
         their own privacy practices.
       </p>

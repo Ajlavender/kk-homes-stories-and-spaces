@@ -14,6 +14,7 @@ import {
 } from "@/components/site/primitives";
 import { FacebookFeed } from "@/components/site/FacebookFeed";
 import { Golf2026 } from "@/components/site/Golf2026";
+import { PodcastEpisodes } from "@/components/site/PodcastEpisodes";
 import { Reviews, reviewsQuery } from "@/components/site/Reviews";
 import { WorkReels } from "@/components/site/WorkReels";
 import { StoryRow } from "@/components/site/StoryList";
@@ -406,9 +407,9 @@ function Home() {
 
       {/* 09 — Real Talk */}
       {featured ? (
-        <section className="theme-light pb-[clamp(4.5rem,3rem+7vw,9.5rem)]">
+        <section className="theme-light section-y">
           <div className="shell">
-            <div className="border-t border-foreground pt-10 lg:grid lg:grid-cols-12 lg:gap-8">
+            <div className="lg:grid lg:grid-cols-12 lg:gap-8">
               <Reveal className="lg:col-span-5">
                 <p className="eyebrow">Real Talk</p>
                 <h2 className="display-section mt-6">
@@ -434,6 +435,17 @@ function Home() {
                 <div className="mt-10">
                   <TextLink to="/real-talk">Read more real talk</TextLink>
                 </div>
+              </Reveal>
+            </div>
+            <div className="mt-16 border-t border-border pt-12 lg:mt-24 lg:pt-16">
+              <Reveal>
+                <p className="eyebrow">Watch and listen</p>
+                <h3 className="display-sub mt-5 max-w-2xl">
+                  Or hear it straight from us, <em>on the Realtor’s Corner podcast.</em>
+                </h3>
+              </Reveal>
+              <Reveal className="mt-10 lg:mt-12" delay={120}>
+                <PodcastEpisodes />
               </Reveal>
             </div>
           </div>

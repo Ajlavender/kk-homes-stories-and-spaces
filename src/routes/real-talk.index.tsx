@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Arrow, ClosingInvite, PageHero, Reveal, TextAnchor } from "@/components/site/primitives";
+import { PodcastEpisodes } from "@/components/site/PodcastEpisodes";
+import { Arrow, ClosingInvite, PageHero, Reveal, SectionHeader } from "@/components/site/primitives";
 import { StoryRow } from "@/components/site/StoryList";
-import { site } from "@/content/site";
 import { formatDate, stories, storyPath } from "@/content/stories";
 import { seo } from "@/lib/seo";
 
@@ -75,24 +75,24 @@ function RealTalk() {
         </div>
       </section>
 
-      <section className="theme-charcoal section-y">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-6">
-            <p className="eyebrow">Watch and listen</p>
-            <h2 className="display-section mt-6">
-              The full conversation, <em>unedited.</em>
-            </h2>
-          </Reveal>
-          <Reveal className="lg:col-span-5 lg:col-start-8" delay={120}>
-            <p className="lede text-muted-foreground">
+      <section className="theme-charcoal section-y" aria-labelledby="real-talk-podcast">
+        <div className="shell">
+          <SectionHeader
+            id="real-talk-podcast"
+            eyebrow="Watch and listen"
+            title={
+              <>
+                The full conversation, <em>unedited.</em>
+              </>
+            }
+          >
+            <p className="text-muted-foreground">
               Most of these stories started on the Realtor’s Corner podcast, where Kevin and Levi sat
               down to talk about how they met, how they work and why they do it this way.
             </p>
-            <div className="mt-8">
-              <TextAnchor href={site.social.podcast} external>
-                Watch the episode on YouTube
-              </TextAnchor>
-            </div>
+          </SectionHeader>
+          <Reveal className="mt-14 lg:mt-16">
+            <PodcastEpisodes />
           </Reveal>
         </div>
       </section>

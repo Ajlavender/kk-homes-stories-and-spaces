@@ -46,7 +46,7 @@ function Accessibility() {
       <h2>Known limits</h2>
       <p>
         Links to Facebook, Google, YouTube and the brokerage website lead to pages we don’t control,
-        and their accessibility may differ. The podcast episode we link to is hosted on YouTube, where
+        and their accessibility may differ. The podcast episodes we show are hosted on YouTube, where
         captions are provided by that platform.
       </p>
 
