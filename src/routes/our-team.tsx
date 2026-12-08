@@ -39,35 +39,47 @@ const values = [
 ] as const;
 
 function Rink() {
-  // A simple, original line drawing: one end of a rink with three positions marked.
+  // A simple, original line drawing of a full rink. Kate guards our net on the left;
+  // the play moves from her to Levi to Kevin, who shoots on the other team's net.
   return (
     <svg viewBox="0 0 600 380" role="img" aria-labelledby="rink-title" className="h-auto w-full text-foreground">
       <title id="rink-title">
-        Diagram of one end of a hockey rink showing the goal scorer, the playmaker and the goaltender working together.
+        Diagram of a hockey rink. Kate is in goal for our team at one end. The puck moves from Kate to Levi, the
+        playmaker, then to Kevin, the goal scorer, who shoots on the opposing net at the other end.
       </title>
       <g fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.25">
-        <path d="M20 360V110a90 90 0 0 1 90-90h380a90 90 0 0 1 90 90v250" />
-        <path d="M20 96h560" />
-        <path d="M262 96v-22h76v22" />
-        <path d="M250 96a50 50 0 0 0 100 0" />
-        <circle cx="150" cy="210" r="46" />
-        <circle cx="450" cy="210" r="46" />
-        <path d="M20 330h560" strokeDasharray="2 8" />
+        <rect x="20" y="50" width="560" height="270" rx="90" />
+        <path d="M300 50v270" />
+        <circle cx="300" cy="185" r="40" />
+        <path d="M200 50v270M400 50v270" strokeDasharray="2 8" />
+        {/* our net (left) */}
+        <path d="M78 76v218" />
+        <path d="M78 165h-18v40h18" />
+        <path d="M78 150a35 35 0 0 1 0 70" />
+        {/* their net (right) */}
+        <path d="M522 76v218" />
+        <path d="M522 165h18v40h-18" />
+        <path d="M522 150a35 35 0 0 0 0 70" />
       </g>
       <g fill="none" stroke="var(--accent-text)" strokeWidth="1.5">
-        <path d="M168 268 C 230 250, 300 230, 366 196" strokeDasharray="5 6" />
-        <path d="M384 180 C 372 150, 340 124, 312 106" />
-        <path d="M312 106l12 2M312 106l4 11" />
+        <path d="M106 190 C 150 215, 190 240, 232 250" strokeDasharray="5 6" />
+        <path d="M258 248 C 310 225, 360 180, 398 138" strokeDasharray="5 6" />
+        <path d="M424 134 C 460 146, 492 164, 518 182" />
+        <path d="M518 182l-12 -1M518 182l-5 -11" />
       </g>
       <g fill="currentColor">
-        <circle cx="300" cy="112" r="7" />
-        <circle cx="160" cy="270" r="7" />
-        <circle cx="380" cy="188" r="7" />
+        <circle cx="94" cy="185" r="7" />
+        <circle cx="245" cy="251" r="7" />
+        <circle cx="410" cy="130" r="7" />
       </g>
       <g fill="currentColor" fontFamily="Inter, sans-serif" fontSize="13" letterSpacing="1.6">
-        <text x="300" y="146" textAnchor="middle">KATE</text>
-        <text x="160" y="300" textAnchor="middle">LEVI</text>
-        <text x="408" y="222" textAnchor="middle">KEVIN</text>
+        <text x="112" y="170">KATE</text>
+        <text x="245" y="282" textAnchor="middle">LEVI</text>
+        <text x="410" y="112" textAnchor="middle">KEVIN</text>
+      </g>
+      <g fill="currentColor" fillOpacity="0.6" fontFamily="Inter, sans-serif" fontSize="10" letterSpacing="1.6">
+        <text x="78" y="344" textAnchor="middle">OUR NET</text>
+        <text x="522" y="344" textAnchor="middle">THEIR NET</text>
       </g>
     </svg>
   );
