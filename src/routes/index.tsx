@@ -23,16 +23,20 @@ import { images } from "@/content/images";
 import { impact, site } from "@/content/site";
 import { stories, storyPath } from "@/content/stories";
 import { team } from "@/content/team";
+import { AreaLinks } from "@/components/site/AreaLinks";
 import { jsonLd, seo, teamLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: seo({
-      title: "K&K Real Estate Team | Kevin Kingma, Levi Kap & Kate | Platinum Key Realty",
+      title: "K&K Real Estate Team | Mount Brydges, Strathroy & London, Ontario",
       description:
-        "Real estate isn’t a fashion show for us. Kevin, Levi and Kate are a local team with Platinum Key Realty Inc., Brokerage, serving Mount Brydges, Strathroy, London and Middlesex County.",
+        "Kevin Kingma, Levi Kap and Kate: a hands-on real estate team with Platinum Key Realty Inc., Brokerage in Mount Brydges, Strathroy, London and Middlesex County.",
     }),
-    scripts: [jsonLd({ "@context": "https://schema.org", ...teamLd })],
+    scripts: [
+      jsonLd({ "@context": "https://schema.org", ...teamLd }),
+      jsonLd({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, inLanguage: "en-CA" }),
+    ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery),
   component: Home,
@@ -117,9 +121,13 @@ function Home() {
 
             <div className="shell relative -mt-24 pb-16 sm:-mt-32 lg:mt-0 lg:flex lg:min-h-[100svh] lg:items-end lg:pb-[clamp(2.5rem,7svh,6rem)] lg:pt-[clamp(6rem,14svh,10rem)]">
               <div className="lg:w-[58%]">
-                <p className="eyebrow hero-rise">Rooted in {site.region}</p>
-                <h1 className="display-hero hero-rise mt-6" style={{ animationDelay: "80ms" }}>
-                  Real estate isn’t a fashion show for us.
+                <h1>
+                  <span className="eyebrow hero-rise block">
+                    Real estate team in {site.serviceArea.slice(0, 2).join(", ")} &amp; {site.serviceArea[2]}
+                  </span>
+                  <span className="display-hero hero-rise mt-6 block" style={{ animationDelay: "80ms" }}>
+                    Real estate isn’t a fashion show for us.
+                  </span>
                 </h1>
                 <p
                   className="lede hero-rise mt-8 max-w-xl text-muted-foreground"
@@ -467,6 +475,23 @@ function Home() {
               </Reveal>
             ))}
           </ul>
+
+          <div className="mt-16 lg:mt-24">
+            <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <div className="lg:col-span-7">
+                <p className="eyebrow">Where we work</p>
+                <h3 className="display-sub mt-5">
+                  {site.serviceArea.slice(0, 3).join(", ")} <em>and the county in between.</em>
+                </h3>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                <TextLink to="/service-areas">All service areas</TextLink>
+              </div>
+            </Reveal>
+            <div className="mt-10">
+              <AreaLinks />
+            </div>
+          </div>
         </div>
       </section>
 

@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/properties")({
   head: () => ({
     meta: seo({
-      title: "Available Properties",
+      title: "Homes for Sale with Kevin Kingma & Levi Kap | K&K",
       description:
         "See Kevin Kingma’s and Levi Kap’s current listings with Platinum Key Realty Inc., Brokerage, or tell us what you’re looking for in Middlesex County.",
     }),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/properties")({
 function Properties() {
   return (
     <>
-      <PageHero eyebrow="Properties" title="See what’s available.">
+      <PageHero eyebrow="Homes for sale with Kevin Kingma & Levi Kap" title="See what’s available.">
         <p>
           Our current listings live on our {site.brokerage} pages, where prices, photos and status are
           always up to date. Rather than copy them here and risk showing you something that has

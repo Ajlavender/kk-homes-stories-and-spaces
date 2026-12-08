@@ -6,6 +6,7 @@
 - Work videos on Home and How We Work
 - Final polish pass: motion, home page order, consistent section headings
 - Home opening: left-hinged door reveal, verified scrolling, keyboard access and ordinary-scroll fallbacks
+- App-style phone experience (bottom bar, Home Screen install, iPhone safe areas), search wording pass on every page, service-area pages for Mount Brydges, Strathroy and London
 
 ## Open (waiting on the owner)
 - Kate: photo, full name, bio — needs files/details from the team
@@ -19,3 +20,4 @@
 - Sitemap and canonical addresses — needs the public site address (publish / domain)
 - Kate's private editing area — next build, on request
 - Full Google review list (all reviews, choose featured) — needs sign-in with the Google account that manages the listing
+- More local detail for each area page (neighbourhoods, recent work, local stories) — needs facts from the team

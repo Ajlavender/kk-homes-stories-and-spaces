@@ -24,7 +24,7 @@ function RealTalk() {
 
   return (
     <>
-      <PageHero eyebrow="Real Talk" title="A little real talk.">
+      <PageHero eyebrow="Real Talk: real estate stories and straight answers" title="A little real talk.">
         <p>
           How we think about this business, in our own words. No market jargon and nothing written to
           please a search engine.

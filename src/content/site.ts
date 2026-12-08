@@ -7,6 +7,14 @@ export const site = {
   brokerage: "Platinum Key Realty Inc., Brokerage",
   brokeragePhone: "519-264-1999",
   brokerageUrl: "https://www.platinumkey.ca/",
+  // The brokerage office the team works from, as shown on its public Google listing.
+  office: {
+    street: "22477 Adelaide Road",
+    locality: "Mount Brydges",
+    region: "ON",
+    regionName: "Ontario",
+    country: "CA",
+  },
   statement: "Good people. Hard work. Rooted in our community.",
   region: "Southwestern Ontario",
   serviceArea: ["Mount Brydges", "Strathroy", "London", "Middlesex County"],
@@ -40,6 +48,16 @@ export const realEstateNav = [
   { to: "/buying", label: "Buying a home" },
   { to: "/selling", label: "Selling your home" },
   { to: "/properties", label: "Available properties" },
+  { to: "/service-areas", label: "Service areas" },
+] as const;
+
+// The app-style bar along the bottom of phone screens.
+export const tabNav = [
+  { to: "/", label: "Home", icon: "home" },
+  { to: "/real-estate", label: "Buy & sell", icon: "key" },
+  { to: "/service-areas", label: "Areas", icon: "pin" },
+  { to: "/our-community", label: "Community", icon: "people" },
+  { to: "/contact", label: "Contact", icon: "chat" },
 ] as const;
 
 export const legalNav = [

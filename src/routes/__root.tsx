@@ -13,12 +13,13 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { TabBar } from "@/components/site/TabBar";
 import { ActionLink } from "@/components/site/primitives";
 import { site } from "@/content/site";
 
 function NotFoundComponent() {
   return (
-    <section className="theme-dark flex min-h-[90vh] items-end">
+    <section className="theme-dark flex min-h-[90svh] items-end">
       <div className="shell pt-40 pb-20">
         <p className="eyebrow">Page not found</p>
         <h1 className="display-hero mt-6 max-w-4xl">Wrong turn. It happens.</h1>
@@ -81,7 +82,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // viewport-fit=cover lets the page run edge to edge on iPhone; safe areas are padded in CSS.
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      // Added to the Home Screen, the site opens full screen like an app.
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: site.shortName },
+      { name: "application-name", content: site.name },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { title: site.name },
       { name: "description", content: site.description },
       { name: "author", content: site.name },
@@ -101,6 +110,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -140,6 +151,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <TabBar />
     </QueryClientProvider>
   );
 }

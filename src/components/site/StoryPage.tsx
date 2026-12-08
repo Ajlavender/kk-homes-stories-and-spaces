@@ -143,7 +143,7 @@ export function StoryPage({ story }: { story: Story }) {
 
 export function StoryNotFound({ home }: { home: Story["home"] }) {
   return (
-    <section className="theme-dark flex min-h-[80vh] items-end">
+    <section className="theme-dark flex min-h-[80svh] items-end">
       <div className="shell pt-40 pb-20">
         <p className="eyebrow">Story not found</p>
         <h1 className="display-page mt-6">We can’t find that one.</h1>

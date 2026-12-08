@@ -9,7 +9,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: seo({
-      title: "Contact Kevin, Levi & Kate",
+      title: "Contact K&K Real Estate Team: Kevin, Levi & Kate",
       description:
         "Call, email or send a note to K&K Real Estate Team at Platinum Key Realty Inc., Brokerage. Buying, selling, a question about the market or just saying hello.",
     }),
@@ -22,7 +22,7 @@ const linkClass = "underline underline-offset-4 transition-colors hover:text-acc
 function Contact() {
   return (
     <>
-      <PageHero eyebrow="Let’s talk" title="Good to meet you.">
+      <PageHero eyebrow="Contact K&K Real Estate Team" title="Good to meet you.">
         <p>
           Call, text, email or fill in the form. Whatever’s easiest. There’s no script on our end and no
           pressure on yours.

@@ -28,6 +28,13 @@ export const brokerageLd = {
   name: site.brokerage,
   url: site.brokerageUrl,
   telephone: "+1-519-264-1999",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.office.street,
+    addressLocality: site.office.locality,
+    addressRegion: site.office.region,
+    addressCountry: site.office.country,
+  },
 };
 
 // K&K is a team working under the brokerage, never a brokerage itself.
@@ -35,7 +42,10 @@ export const teamLd = {
   "@type": "Organization",
   name: site.name,
   description: site.description,
+  slogan: site.statement,
   parentOrganization: brokerageLd,
+  address: brokerageLd.address,
+  knowsAbout: ["Buying a home", "Selling a home", "Preparing a home for sale", "Residential real estate"],
   areaServed: [...site.serviceArea, "Southwestern Ontario"].map((name) => ({
     "@type": "Place",
     name: `${name}, Ontario, Canada`,

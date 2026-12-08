@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Arrow, ClosingInvite, PageHero, Reveal } from "@/components/site/primitives";
+import { AreaLinks } from "@/components/site/AreaLinks";
+import { Arrow, ClosingInvite, PageHero, Reveal, SectionHeader, TextLink } from "@/components/site/primitives";
 import { site } from "@/content/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/real-estate")({
   head: () => ({
     meta: seo({
-      title: "Real Estate in Mount Brydges, Strathroy, London & Middlesex County",
+      title: "Real Estate in Mount Brydges, Strathroy & London | K&K",
       description:
         "Buying, selling or just looking? Real estate with real people: Kevin Kingma and Levi Kap, Sales Representatives with Platinum Key Realty Inc., Brokerage.",
     }),
@@ -42,7 +43,7 @@ const paths = [
 function RealEstate() {
   return (
     <>
-      <PageHero eyebrow="Real estate" title="Real estate with real people.">
+      <PageHero eyebrow="Real estate in Mount Brydges, Strathroy & London" title="Real estate with real people.">
         <p>
           We work across {site.serviceArea.slice(0, 3).join(", ")} and the rest of {site.serviceArea[3]}.
           Wherever you are in the process, there’s no sales pitch here. Pick where you’d like to start.
@@ -98,6 +99,25 @@ function RealEstate() {
               you what we think and to put in the work.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="theme-light section-y" aria-labelledby="real-estate-areas">
+        <div className="shell">
+          <SectionHeader
+            id="real-estate-areas"
+            eyebrow="Where we work"
+            title={
+              <>
+                Close to home, <em>wherever home is.</em>
+              </>
+            }
+          >
+            <TextLink to="/service-areas">All service areas</TextLink>
+          </SectionHeader>
+          <div className="mt-14 lg:mt-20">
+            <AreaLinks />
+          </div>
         </div>
       </section>
 

@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
 
+import { areas } from "@/content/areas";
 import { images } from "@/content/images";
 import { legalNav, primaryNav, realEstateNav, site, telHref } from "@/content/site";
 import { registrants } from "@/content/team";
 
-const linkClass = "text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+const linkClass = "py-1.5 md:py-0 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 export function Footer() {
   return (
-    <footer className="theme-charcoal border-t border-border">
+    <footer className="theme-charcoal border-t border-border pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="shell py-16 md:py-24">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -47,6 +48,13 @@ export function Footer() {
                   <li key={n.to}>
                     <Link to={n.to} className={linkClass}>
                       {n.label}
+                    </Link>
+                  </li>
+                ))}
+                {areas.map((a) => (
+                  <li key={a.slug}>
+                    <Link to="/service-areas/$slug" params={{ slug: a.slug }} className={linkClass}>
+                      {a.name} real estate
                     </Link>
                   </li>
                 ))}

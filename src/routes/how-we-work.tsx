@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/how-we-work")({
   head: () => ({
     meta: seo({
-      title: "How We Work: More Than a Sign in the Ground",
+      title: "How We Work: Getting Your Home Ready to Sell | K&K",
       description:
         "From the first honest conversation to the day it sells: how Kevin, Levi and Kate prepare, present and look after a home, and the power of a fresh welcome mat.",
     }),
@@ -69,7 +69,7 @@ const matDetails = [
 function HowWeWork() {
   return (
     <>
-      <PageHero eyebrow="How we work" title="More than putting a sign in the ground." image={images.kevinSold}>
+      <PageHero eyebrow="How we get a home ready to sell" title="More than putting a sign in the ground." image={images.kevinSold}>
         <p>
           A lot of people picture selling a home as photos, a sign and a wait. We think the work that
           happens before, during and after a listing is where the job really is.

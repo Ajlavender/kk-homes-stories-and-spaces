@@ -354,12 +354,15 @@ export function TextAnchor({
 export function PageHero({
   eyebrow,
   title,
+  lead,
   children,
   image,
   imagePosition = "object-center",
 }: {
   eyebrow: string;
   title: ReactNode;
+  /** Optional content above the heading, such as breadcrumbs. */
+  lead?: ReactNode;
   children?: ReactNode;
   image?: SiteImage;
   imagePosition?: string;
@@ -368,9 +371,13 @@ export function PageHero({
     <section className="theme-dark relative overflow-hidden">
       <div className={cn("shell grid gap-10 pt-36 pb-16 md:pt-44 md:pb-24", image && "lg:grid-cols-12 lg:items-end lg:gap-16")}>
         <div className={cn(image ? "lg:col-span-7" : "max-w-5xl")}>
-          <p className="eyebrow hero-rise">{eyebrow}</p>
-          <h1 className="display-page hero-rise mt-6" style={{ animationDelay: "80ms" }}>
-            {title}
+          {lead ? <div className="mb-10">{lead}</div> : null}
+          {/* One H1: the small label says plainly what the page is about, the headline says it our way. */}
+          <h1>
+            <span className="eyebrow hero-rise block">{eyebrow}</span>
+            <span className="display-page hero-rise mt-6 block" style={{ animationDelay: "80ms" }}>
+              {title}
+            </span>
           </h1>
           {children ? (
             <div

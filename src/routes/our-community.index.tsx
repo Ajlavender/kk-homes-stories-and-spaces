@@ -11,7 +11,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/our-community/")({
   head: () => ({
     meta: seo({
-      title: "Our Community: More Than the Places We Sell",
+      title: "Our Community: Golf Fore Mental Health & Fundraising | K&K",
       description:
         "Golf Fore Mental Health raised $85,000 for CMHA Thames Valley in 2026. Plus a $5,000 national anthem and the people around here who make it all happen.",
     }),
@@ -25,7 +25,7 @@ function Community() {
   return (
     <>
       <PageHero
-        eyebrow="Our community"
+        eyebrow="Community and fundraising"
         title="More than the places we sell."
         image={images.knightsGame}
       >

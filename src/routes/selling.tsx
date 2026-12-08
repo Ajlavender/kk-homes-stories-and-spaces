@@ -8,9 +8,9 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/selling")({
   head: () => ({
     meta: seo({
-      title: "Selling Your Home with K&K",
+      title: "Selling Your Home in Mount Brydges, Strathroy & London | K&K",
       description:
-        "Honest pricing guidance, hands-on preparation, proper photography and steady communication. How Kevin and Levi sell homes across Middlesex County.",
+        "Honest pricing guidance, hands-on preparation, proper photography and steady communication. How Kevin and Levi sell homes in Middlesex County.",
     }),
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery),
@@ -31,7 +31,7 @@ const steps = [
 function Selling() {
   return (
     <>
-      <PageHero eyebrow="Selling" title="Let’s give your home the attention it deserves.">
+      <PageHero eyebrow="Selling your home in Middlesex County" title="Let’s give your home the attention it deserves.">
         <p>
           You’ve put years into your home. Before it goes on the market, it deserves more than a few
           photos and a sign on the lawn.

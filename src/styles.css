@@ -185,6 +185,24 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Phone polish: no grey flash on tap, and dark behind the page when it rubber-bands. */
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--obsidian);
+  }
+  a,
+  button,
+  summary,
+  label,
+  select,
+  input {
+    /* No double-tap zoom delay on controls. */
+    touch-action: manipulation;
+  }
+  input,
+  select,
+  textarea {
+    /* iOS zooms the page when a field's text is under 16px. */
+    font-size: max(1rem, 16px);
   }
   body {
     font-family: var(--font-sans);
@@ -253,7 +271,9 @@
   width: 100%;
   max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  /* Never under the notch or rounded corners when a phone is turned sideways. */
+  padding-left: max(clamp(1.25rem, 0.5rem + 3.5vw, 4rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1.25rem, 0.5rem + 3.5vw, 4rem), env(safe-area-inset-right));
 }
 @utility section-y {
   padding-block: clamp(4rem, 2.6rem + 7vw, 9.5rem);
@@ -485,9 +505,14 @@
   ::view-transition-new(*) { animation: none !important; }
 }
 
+/* The phone bar keeps its place while pages cross-fade. */
+.tab-bar {
+  view-transition-name: tab-bar;
+}
+
 /* Links that jump to a spot on a page land clear of the top bar. */
 main [id] {
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: calc(6.5rem + env(safe-area-inset-top));
 }
 
 /* Text links: a faint line that redraws in full on hover. */

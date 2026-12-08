@@ -24,6 +24,8 @@ import { Route as OurCommunityIndexRouteImport } from './routes/our-community.in
 import { Route as OurCommunitySlugRouteImport } from './routes/our-community.$slug'
 import { Route as RealTalkIndexRouteImport } from './routes/real-talk.index'
 import { Route as RealTalkSlugRouteImport } from './routes/real-talk.$slug'
+import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas.index'
+import { Route as ServiceAreasSlugRouteImport } from './routes/service-areas.$slug'
 import { Route as ApiPublicJobsRefreshGoogleReviewsRouteImport } from './routes/api/public/jobs/refresh-google-reviews'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +103,16 @@ const RealTalkSlugRoute = RealTalkSlugRouteImport.update({
   path: '/real-talk/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceAreasIndexRoute = ServiceAreasIndexRouteImport.update({
+  id: '/service-areas/',
+  path: '/service-areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasSlugRoute = ServiceAreasSlugRouteImport.update({
+  id: '/service-areas/$slug',
+  path: '/service-areas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsRefreshGoogleReviewsRoute =
   ApiPublicJobsRefreshGoogleReviewsRouteImport.update({
     id: '/api/public/jobs/refresh-google-reviews',
@@ -122,8 +134,10 @@ export interface FileRoutesByFullPath {
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/service-areas/$slug': typeof ServiceAreasSlugRoute
   '/our-community/': typeof OurCommunityIndexRoute
   '/real-talk/': typeof RealTalkIndexRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
   '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRoutesByTo {
@@ -140,8 +154,10 @@ export interface FileRoutesByTo {
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/service-areas/$slug': typeof ServiceAreasSlugRoute
   '/our-community': typeof OurCommunityIndexRoute
   '/real-talk': typeof RealTalkIndexRoute
+  '/service-areas': typeof ServiceAreasIndexRoute
   '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRoutesById {
@@ -159,8 +175,10 @@ export interface FileRoutesById {
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
+  '/service-areas/$slug': typeof ServiceAreasSlugRoute
   '/our-community/': typeof OurCommunityIndexRoute
   '/real-talk/': typeof RealTalkIndexRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
   '/api/public/jobs/refresh-google-reviews': typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 export interface FileRouteTypes {
@@ -179,8 +197,10 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
+    | '/service-areas/$slug'
     | '/our-community/'
     | '/real-talk/'
+    | '/service-areas/'
     | '/api/public/jobs/refresh-google-reviews'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -197,8 +217,10 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
+    | '/service-areas/$slug'
     | '/our-community'
     | '/real-talk'
+    | '/service-areas'
     | '/api/public/jobs/refresh-google-reviews'
   id:
     | '__root__'
@@ -215,8 +237,10 @@ export interface FileRouteTypes {
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
+    | '/service-areas/$slug'
     | '/our-community/'
     | '/real-talk/'
+    | '/service-areas/'
     | '/api/public/jobs/refresh-google-reviews'
   fileRoutesById: FileRoutesById
 }
@@ -234,8 +258,10 @@ export interface RootRouteChildren {
   TermsOfUseRoute: typeof TermsOfUseRoute
   OurCommunitySlugRoute: typeof OurCommunitySlugRoute
   RealTalkSlugRoute: typeof RealTalkSlugRoute
+  ServiceAreasSlugRoute: typeof ServiceAreasSlugRoute
   OurCommunityIndexRoute: typeof OurCommunityIndexRoute
   RealTalkIndexRoute: typeof RealTalkIndexRoute
+  ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
   ApiPublicJobsRefreshGoogleReviewsRoute: typeof ApiPublicJobsRefreshGoogleReviewsRoute
 }
 
@@ -346,6 +372,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RealTalkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service-areas/': {
+      id: '/service-areas/'
+      path: '/service-areas'
+      fullPath: '/service-areas/'
+      preLoaderRoute: typeof ServiceAreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/$slug': {
+      id: '/service-areas/$slug'
+      path: '/service-areas/$slug'
+      fullPath: '/service-areas/$slug'
+      preLoaderRoute: typeof ServiceAreasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/refresh-google-reviews': {
       id: '/api/public/jobs/refresh-google-reviews'
       path: '/api/public/jobs/refresh-google-reviews'
@@ -370,8 +410,10 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfUseRoute: TermsOfUseRoute,
   OurCommunitySlugRoute: OurCommunitySlugRoute,
   RealTalkSlugRoute: RealTalkSlugRoute,
+  ServiceAreasSlugRoute: ServiceAreasSlugRoute,
   OurCommunityIndexRoute: OurCommunityIndexRoute,
   RealTalkIndexRoute: RealTalkIndexRoute,
+  ServiceAreasIndexRoute: ServiceAreasIndexRoute,
   ApiPublicJobsRefreshGoogleReviewsRoute:
     ApiPublicJobsRefreshGoogleReviewsRoute,
 }

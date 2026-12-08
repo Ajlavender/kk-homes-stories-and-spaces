@@ -66,7 +66,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "site-header theme-dark fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,translate] duration-500 focus-within:translate-y-0 motion-reduce:transition-none",
+        "site-header theme-dark fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color,translate] duration-500 focus-within:translate-y-0 motion-reduce:transition-none",
         tucked && !open && "-translate-y-full",
         scrolled ? "border-border bg-obsidian/95 backdrop-blur-sm" : "border-transparent bg-transparent",
       )}
@@ -122,7 +122,7 @@ export function Header() {
           <Dialog.Portal>
             <Dialog.Content
               aria-describedby={undefined}
-              className="theme-dark fixed inset-0 z-[60] flex flex-col overflow-y-auto data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300"
+              className="theme-dark fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300"
             >
               <Dialog.Title className="sr-only">Site menu</Dialog.Title>
               <div className="shell flex items-center justify-between gap-6 py-4">
@@ -166,10 +166,10 @@ export function Header() {
                     ),
                   )}
                 </ul>
-                <ul className="menu-item mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]" style={{ animationDelay: "420ms" }}>
+                <ul className="menu-item mt-6 flex flex-wrap gap-x-8 gap-y-0 text-[0.9375rem]" style={{ animationDelay: "420ms" }}>
                   {realEstateNav.map((item) => (
                     <li key={item.to}>
-                      <Link to={item.to} onClick={() => setOpen(false)} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                      <Link to={item.to} onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                         {item.label}
                       </Link>
                     </li>

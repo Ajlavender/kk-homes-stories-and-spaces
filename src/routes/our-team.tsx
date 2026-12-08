@@ -110,7 +110,7 @@ function OurTeam() {
   return (
     <>
       <PageHero
-        eyebrow="Our team"
+        eyebrow="Meet the K&K Real Estate Team"
         title="Three people. One team."
         image={images.teamOffice}
         imagePosition="object-[50%_20%]"

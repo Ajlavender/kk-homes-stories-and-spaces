@@ -1,0 +1,23 @@
+{
+  "name": "K&K Real Estate Team",
+  "short_name": "K&K",
+  "description": "Kevin, Levi and Kate: a local real estate team with Platinum Key Realty Inc., Brokerage, serving Mount Brydges, Strathroy, London and Middlesex County.",
+  "lang": "en-CA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0c0d",
+  "theme_color": "#0c0c0d",
+  "categories": ["business", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Contact the team", "short_name": "Contact", "url": "/contact" },
+    { "name": "Service areas", "short_name": "Areas", "url": "/service-areas" },
+    { "name": "Available properties", "short_name": "Properties", "url": "/properties" }
+  ]
+}

@@ -8,9 +8,9 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/buying")({
   head: () => ({
     meta: seo({
-      title: "Buying a Home with K&K",
+      title: "Buying a Home in Mount Brydges, Strathroy & London | K&K",
       description:
-        "Buying in Mount Brydges, Strathroy, London or Middlesex County? Local knowledge, honest opinions and practical, hands-on experience from the first showing to the keys.",
+        "Buying in Mount Brydges, Strathroy, London or Middlesex County? Local knowledge, honest opinions and hands-on experience, from first showing to keys.",
     }),
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(reviewsQuery),
@@ -35,7 +35,7 @@ const starts = [
 function Buying() {
   return (
     <>
-      <PageHero eyebrow="Buying" title="Finding somewhere that feels like home.">
+      <PageHero eyebrow="Buying a home in Middlesex County" title="Finding somewhere that feels like home.">
         <p>
           Buying a home is exciting and a bit nerve-racking, usually both at once. Our job is to make
           sure you feel heard and know exactly where you stand at every step.
@@ -73,12 +73,12 @@ function Buying() {
       <section className="theme-dark section-y">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow">Wherever you’re starting from</p>
+            <h2 className="eyebrow">Wherever you’re starting from</h2>
           </Reveal>
           <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
             {starts.map(([title, text], i) => (
               <Reveal as="li" key={title} delay={i * 90} className="border-t border-border pt-6">
-                <h2 className="display-sub italic">{title}</h2>
+                <h3 className="display-sub italic">{title}</h3>
                 <p className="mt-4 text-muted-foreground">{text}</p>
               </Reveal>
             ))}
