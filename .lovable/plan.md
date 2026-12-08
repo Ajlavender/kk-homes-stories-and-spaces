@@ -44,7 +44,7 @@ A complete, multi-page brand site for Kevin, Levi and Kate under Platinum Key Re
 
 - Fields: name, email or phone, preferred contact method, what it's about (buying, selling, general, community, just saying hello), message, plus a separate optional marketing consent box and a privacy note.
 - Every inquiry is saved before the thank-you message appears. Clear error messages, retry, and spam protection.
-- HighLevel: handled according to your answer. If access is ready, inquiries are also sent there with the buyer/seller/general/community label; if not, the form is built ready for it and clearly listed as not yet connected.
+- HighLevel: not connected in this version. The form is built ready for it (buyer/seller/general/community labels in place) and it is listed as an open item, never shown as working.
 
 ## Search, speed and accessibility
 
@@ -64,5 +64,5 @@ A short list of what still needs your input or approval before launch: Kate's ph
 - Routes: `/`, `/our-team`, `/how-we-work`, `/our-community`, `/our-community/$slug`, `/real-estate`, `/buying`, `/selling`, `/properties`, `/real-talk`, `/real-talk/$slug`, `/contact`, `/privacy-policy`, `/terms-of-use`, `/accessibility`, `/sitemap.xml`; shared header/footer in `__root.tsx`; each route has its own `head()` and JSON-LD.
 - Photos uploaded as hosted assets (resized WebP variants); logo cropped from the banner.
 - Lovable Cloud enabled for an `inquiries` table (insert only via a server function; no public read). Server function validates with Zod, uses a honeypot plus timing check and per-address rate limiting, records source page and campaign parameters, and returns success only after the row is written.
-- HighLevel call (if a key is provided) made server-side after the save, with contact upsert by email/phone and failure logged on the inquiry row; the key stored as a secret.
+- HighLevel: a single server-side hook left after the save step, inactive until a key is added as a secret; no simulated success.
 - A test for the inquiry rules (required fields, categories, consent kept separate).
