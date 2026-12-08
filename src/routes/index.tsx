@@ -150,24 +150,38 @@ function Home() {
             </h2>
           </Reveal>
 
-          <ul className="mt-14 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-20">
+          <ul className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6 lg:mt-20 lg:gap-8">
             {team.map((m, i) => (
-              <Reveal as="li" key={m.slug} delay={i * 110} className={i === 1 ? "md:mt-16" : i === 2 ? "md:mt-8" : ""}>
-                {m.image ? (
-                  <Photo image={m.image} className="aspect-[4/5]" imgClassName="object-top" sizes="(min-width: 768px) 30vw, 100vw" />
-                ) : (
-                  <div className="theme-purple flex aspect-[4/5] flex-col justify-between p-8 lg:p-10">
-                    <p className="eyebrow">{m.position}</p>
-                    <p className="font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] italic leading-tight">
-                      “{m.panelLine}”
-                    </p>
+              <Reveal as="li" key={m.slug} delay={i * 110} className="h-full">
+                <Link
+                  to="/our-team"
+                  hash={m.slug}
+                  className="group flex h-full flex-col border border-border border-t-2 border-t-accent-text bg-card text-card-foreground shadow-card transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <div className="aspect-[4/5] overflow-hidden bg-muted">
+                    {m.image ? (
+                      <img
+                        src={m.image.src}
+                        alt={m.image.alt}
+                        width={m.image.width}
+                        height={m.image.height}
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        className={`h-full w-full object-cover grayscale ${m.cardFrame ?? "object-top"}`}
+                      />
+                    ) : null}
                   </div>
-                )}
-                <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
-                  <h3 className="display-sub">{m.fullName}</h3>
-                  <p className="text-sm text-muted-foreground">{m.role}</p>
-                </div>
-                <p className="mt-4 text-muted-foreground">{m.intro}</p>
+                  <div className="flex flex-1 flex-col p-7 lg:p-9">
+                    <p className="eyebrow">{m.position}</p>
+                    <h3 className="display-sub mt-4">{m.fullName}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
+                    <p className="mt-6 border-t border-border pt-6 text-muted-foreground">{m.intro}</p>
+                    <span className="mt-auto inline-flex items-center gap-3 pt-8 text-[0.9375rem] font-medium">
+                      Meet {m.name} <Arrow />
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </ul>

@@ -11,6 +11,8 @@ export type TeamMember = {
   positionLine: string;
   intro: string;
   image: SiteImage | null;
+  // Crop classes for the uniform card frame, so each face sits at a similar size and height.
+  cardFrame?: string;
   panelLine?: string;
   phone?: string;
   email?: string;
@@ -31,6 +33,7 @@ export const team: TeamMember[] = [
     intro:
       "Sixteen years in construction before real estate. Practical, straight to the point and usually in a hurry.",
     image: images.kevin,
+    cardFrame: "object-[50%_0%] origin-[50%_10%] scale-[1.5]",
     phone: "519-859-9669",
     email: "kevkings@yahoo.com",
     profileUrl: "https://www.platinumkey.ca/agent/11975/kevin-kingma",
@@ -52,6 +55,7 @@ export const team: TeamMember[] = [
     intro:
       "Bought his first house at nineteen. Patient, detail-minded and the first one to knock on a door.",
     image: images.levi,
+    cardFrame: "object-[55%_0%] origin-[55%_0%] scale-100",
     phone: "519-671-2379",
     email: "levi.kap@outlook.com",
     profileUrl: "https://www.platinumkey.ca/agent/11976/levi-kap",
@@ -73,6 +77,7 @@ export const team: TeamMember[] = [
     intro:
       "The organization and day-to-day coordination that keeps the whole team moving.",
     image: images.kate,
+    cardFrame: "object-[72%_0%] origin-[68%_8%] scale-[1.15]",
     panelLine: "Nobody scores if nobody’s keeping the net.",
     bio: [
       "Every busy team has someone who keeps it all together. For us, that’s Kate.",

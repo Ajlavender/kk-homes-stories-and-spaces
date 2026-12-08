@@ -75,6 +75,8 @@
   --color-brand-purple-deep: var(--brand-purple-deep);
   --color-silver: var(--silver);
   --color-obsidian: var(--obsidian);
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
   --font-display: "Libre Baskerville", "Baskerville", "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -92,6 +94,8 @@
   --silver-muted: oklch(0.71 0.008 300);
   --platinum: oklch(0.962 0.003 310);
   --paper: oklch(0.985 0.002 310);
+  --shadow-card: 0 1px 2px oklch(0.155 0.004 300 / 6%), 0 24px 48px -28px oklch(0.155 0.004 300 / 30%);
+  --shadow-card-hover: 0 1px 2px oklch(0.155 0.004 300 / 8%), 0 36px 64px -28px oklch(0.155 0.004 300 / 42%);
 
   /* Semantic (light / platinum sections) */
   --background: var(--platinum);
