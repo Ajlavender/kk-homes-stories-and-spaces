@@ -39,47 +39,52 @@ const values = [
 ] as const;
 
 function Rink() {
-  // A simple, original line drawing of a full rink. Kate guards our net on the left;
-  // the play moves from her to Levi to Kevin, who shoots on the other team's net.
+  // A simple, original line drawing of a full rink, drawn upright. Kate guards our net at
+  // the bottom; the play moves up from her to Levi to Kevin, who shoots on the other team's net.
   return (
-    <svg viewBox="0 0 600 380" role="img" aria-labelledby="rink-title" className="h-auto w-full text-foreground">
+    <svg
+      viewBox="0 0 400 600"
+      role="img"
+      aria-labelledby="rink-title"
+      className="mx-auto h-auto w-full max-w-[22rem] text-foreground"
+    >
       <title id="rink-title">
-        Diagram of a hockey rink. Kate is in goal for our team at one end. The puck moves from Kate to Levi, the
-        playmaker, then to Kevin, the goal scorer, who shoots on the opposing net at the other end.
+        Diagram of a hockey rink. Kate is in goal for our team at the bottom. The puck moves up the ice from Kate to
+        Levi, the playmaker, then to Kevin, the goal scorer, who shoots on the opposing net at the top.
       </title>
       <g fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.25">
-        <rect x="20" y="50" width="560" height="270" rx="90" />
-        <path d="M300 50v270" />
-        <circle cx="300" cy="185" r="40" />
-        <path d="M200 50v270M400 50v270" strokeDasharray="2 8" />
-        {/* our net (left) */}
-        <path d="M78 76v218" />
-        <path d="M78 165h-18v40h18" />
-        <path d="M78 150a35 35 0 0 1 0 70" />
-        {/* their net (right) */}
-        <path d="M522 76v218" />
-        <path d="M522 165h18v40h-18" />
-        <path d="M522 150a35 35 0 0 0 0 70" />
+        <rect x="50" y="20" width="300" height="560" rx="90" />
+        <path d="M50 300h300" />
+        <circle cx="200" cy="300" r="40" />
+        <path d="M50 200h300M50 400h300" strokeDasharray="2 8" />
+        {/* their net (top) */}
+        <path d="M76 78h248" />
+        <path d="M180 78v-18h40v18" />
+        <path d="M165 78a35 35 0 0 0 70 0" />
+        {/* our net (bottom) */}
+        <path d="M76 522h248" />
+        <path d="M180 522v18h40v-18" />
+        <path d="M165 522a35 35 0 0 1 70 0" />
       </g>
       <g fill="none" stroke="var(--accent-text)" strokeWidth="1.5">
-        <path d="M106 190 C 150 215, 190 240, 232 250" strokeDasharray="5 6" />
-        <path d="M258 248 C 310 225, 360 180, 398 138" strokeDasharray="5 6" />
-        <path d="M424 134 C 460 146, 492 164, 518 182" />
-        <path d="M518 182l-12 -1M518 182l-5 -11" />
+        <path d="M194 494 C 175 450, 155 410, 140 368" strokeDasharray="5 6" />
+        <path d="M142 343 C 170 300, 215 245, 247 202" strokeDasharray="5 6" />
+        <path d="M252 177 C 245 150, 228 115, 208 84" />
+        <path d="M208 84l1 12M208 84l10.5 6" />
       </g>
       <g fill="currentColor">
-        <circle cx="94" cy="185" r="7" />
-        <circle cx="245" cy="251" r="7" />
-        <circle cx="410" cy="130" r="7" />
+        <circle cx="200" cy="506" r="7" />
+        <circle cx="135" cy="355" r="7" />
+        <circle cx="255" cy="190" r="7" />
       </g>
       <g fill="currentColor" fontFamily="Inter, sans-serif" fontSize="13" letterSpacing="1.6">
-        <text x="112" y="170">KATE</text>
-        <text x="245" y="282" textAnchor="middle">LEVI</text>
-        <text x="410" y="112" textAnchor="middle">KEVIN</text>
+        <text x="246" y="511">KATE</text>
+        <text x="116" y="360" textAnchor="end">LEVI</text>
+        <text x="274" y="195">KEVIN</text>
       </g>
       <g fill="currentColor" fillOpacity="0.6" fontFamily="Inter, sans-serif" fontSize="10" letterSpacing="1.6">
-        <text x="78" y="344" textAnchor="middle">OUR NET</text>
-        <text x="522" y="344" textAnchor="middle">THEIR NET</text>
+        <text x="200" y="46" textAnchor="middle">THEIR NET</text>
+        <text x="200" y="563" textAnchor="middle">OUR NET</text>
       </g>
     </svg>
   );
