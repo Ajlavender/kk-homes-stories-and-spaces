@@ -28,7 +28,7 @@ export const team: TeamMember[] = [
     fullName: "Kevin Kingma",
     role: "Sales Representative",
     registrant: true,
-    position: "The goal scorer",
+    position: "The forward",
     positionLine: "Energy, urgency and the relationships that get things across the line.",
     intro:
       "Sixteen years in construction before real estate. Practical, straight to the point and usually in a hurry.",

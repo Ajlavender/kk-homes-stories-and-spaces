@@ -51,7 +51,7 @@ function Rink() {
     >
       <title id="rink-title">
         Diagram of a hockey rink. Kate is in goal for our team at the bottom. The puck moves up the ice from Kate to
-        Levi, the playmaker, then to Kevin, the goal scorer, who shoots on the opposing net at the top.
+        Levi, the playmaker, then to Kevin, the forward, who shoots on the opposing net at the top.
       </title>
       <g fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.25">
         <rect x="50" y="20" width="300" height="560" rx="90" />
