@@ -14,6 +14,10 @@ export const reviewsQuery = queryOptions({
 
 // Long reviews open folded; the full text is always one click away, never cut.
 const FOLD_AT = 340;
+// The row moves on by one review at this pace, and waits this long after a visitor touches it.
+const AUTO_ADVANCE_MS = 6000;
+const AUTO_RESUME_MS = 9000;
+const LOOP_FROM = 4;
 
 function Stars({ rating, className = "" }: { rating: number; className?: string }) {
   const rounded = Math.round(rating);
@@ -52,10 +56,12 @@ function Avatar({ review }: { review: PublicReview }) {
   );
 }
 
-function ReviewCard({ review }: { review: PublicReview }) {
+function ReviewCard({ review, repeat = false }: { review: PublicReview; repeat?: boolean }) {
   const long = review.body.length > FOLD_AT;
   const [open, setOpen] = useState(false);
-  const bodyId = `review-${review.review_id.slice(-12)}`;
+  const bodyId = `review-${review.review_id.slice(-12)}${repeat ? "-b" : ""}`;
+  // Repeated copies stay clickable but are skipped by keyboards and screen readers.
+  const tab = repeat ? -1 : undefined;
 
   return (
     <figure className="flex h-full flex-col border border-border border-t-2 border-t-accent-text bg-card p-7 text-card-foreground shadow-card lg:p-9">
@@ -70,6 +76,7 @@ function ReviewCard({ review }: { review: PublicReview }) {
         {long ? (
           <button
             type="button"
+            tabIndex={tab}
             aria-expanded={open}
             aria-controls={bodyId}
             onClick={() => setOpen((v) => !v)}
@@ -87,6 +94,7 @@ function ReviewCard({ review }: { review: PublicReview }) {
               href={review.author_uri}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={tab}
               className="block truncate font-medium underline-offset-4 hover:underline"
             >
               {review.author_name}
@@ -124,34 +132,89 @@ export function Reviews({
 }) {
   const { data } = useSuspenseQuery(reviewsQuery);
   const track = useRef<HTMLUListElement | null>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const [playing, setPlaying] = useState(true);
+  const hold = useRef({ hover: false, focus: false, visible: false, touchedAt: 0 });
+  const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const measure = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    setEdges({
-      start: el.scrollLeft <= 4,
-      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
-    });
+  const count = data?.reviews.length ?? 0;
+  // With enough reviews the row repeats itself so it can travel forever in one direction.
+  const endless = count >= LOOP_FROM;
+
+  /** Width of one full set of cards, or 0 when the row does not repeat. */
+  const loopWidth = useCallback(() => {
+    const items = track.current?.children;
+    const first = items?.[0] as HTMLElement | undefined;
+    const repeat = items?.[count] as HTMLElement | undefined;
+    return first && repeat ? repeat.offsetLeft - first.offsetLeft : 0;
+  }, [count]);
+
+  const step = useCallback(
+    (direction: 1 | -1) => {
+      const el = track.current;
+      const card = el?.querySelector("li");
+      if (!el || !card) return;
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const distance = card.getBoundingClientRect().width + gap;
+      const width = loopWidth();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+
+      if (width > 0) {
+        // Hop to the matching spot in the other copy first, so there is always room to move.
+        if (direction === -1 && el.scrollLeft < distance / 2) el.scrollTo({ left: el.scrollLeft + width, behavior: "instant" });
+        if (direction === 1 && atEnd) el.scrollTo({ left: el.scrollLeft - width, behavior: "instant" });
+      } else if (direction === 1 && atEnd) {
+        el.scrollTo({ left: 0, behavior: reduce ? "instant" : "smooth" });
+        return;
+      } else if (direction === -1 && el.scrollLeft <= 4) {
+        el.scrollTo({ left: el.scrollWidth, behavior: reduce ? "instant" : "smooth" });
+        return;
+      }
+      el.scrollBy({ left: direction * distance, behavior: reduce ? "instant" : "smooth" });
+    },
+    [loopWidth],
+  );
+
+  // Once a move has finished, quietly return from the repeated copy to the original.
+  const onScroll = useCallback(() => {
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => {
+      const el = track.current;
+      const width = loopWidth();
+      if (el && width > 0 && el.scrollLeft >= width - 2) el.scrollTo({ left: el.scrollLeft - width, behavior: "instant" });
+    }, 140);
+  }, [loopWidth]);
+
+  useEffect(() => () => clearTimeout(settle.current), []);
+
+  // Visitors who ask for less motion start with the row still.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
 
   useEffect(() => {
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure, data]);
+    const el = track.current;
+    if (!el || !playing || count < 2) return;
+    const seen = new IntersectionObserver(([entry]) => {
+      hold.current.visible = entry?.isIntersecting ?? false;
+    }, { threshold: 0.35 });
+    seen.observe(el);
+    const timer = setInterval(() => {
+      const h = hold.current;
+      const reading = el.querySelector('button[aria-expanded="true"]') !== null;
+      if (document.hidden || !h.visible || h.hover || h.focus || reading) return;
+      if (Date.now() - h.touchedAt < AUTO_RESUME_MS) return;
+      step(1);
+    }, AUTO_ADVANCE_MS);
+    return () => {
+      clearInterval(timer);
+      seen.disconnect();
+    };
+  }, [playing, count, step]);
 
   if (!data || data.reviews.length === 0) return null;
   const { listing, reviews } = data;
-
-  function step(direction: 1 | -1) {
-    const el = track.current;
-    const card = el?.querySelector("li");
-    if (!el || !card) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reduce ? "auto" : "smooth" });
-  }
+  const slides = endless ? [...reviews, ...reviews] : reviews;
 
   const control =
     "flex h-12 w-12 items-center justify-center border border-foreground/40 transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none";
@@ -183,34 +246,70 @@ export function Reviews({
           </Reveal>
         </div>
 
-        <div role="group" aria-roledescription="carousel" aria-label="Google reviews of Kevin and Levi" className={compact ? "mt-10" : "mt-14"}>
+        <div
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Google reviews of Kevin and Levi"
+          className={compact ? "mt-10" : "mt-14"}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") hold.current.hover = true;
+          }}
+          onPointerLeave={() => {
+            hold.current.hover = false;
+          }}
+          onPointerDown={() => {
+            hold.current.touchedAt = Date.now();
+          }}
+          onFocus={() => {
+            hold.current.focus = true;
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) hold.current.focus = false;
+          }}
+        >
           <ul
             ref={track}
-            onScroll={measure}
+            onScroll={onScroll}
             tabIndex={0}
-            aria-label={`${reviews.length} reviews. Scroll sideways or use the previous and next buttons.`}
+            aria-label={`${reviews.length} reviews. They move on by themselves; use the pause, previous and next buttons to control them.`}
             className="no-scrollbar relative -my-6 flex snap-x snap-mandatory items-stretch gap-6 has-[button[aria-expanded=true]]:items-start overflow-x-auto overscroll-x-contain py-6 lg:gap-8"
           >
-            {reviews.map((r, i) => (
-              <li
-                key={r.review_id}
-                aria-roledescription="slide"
-                aria-label={`Review ${i + 1} of ${reviews.length}`}
-                className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
-              >
-                <ReviewCard review={r} />
-              </li>
-            ))}
+            {slides.map((r, i) => {
+              const repeat = i >= reviews.length;
+              return (
+                <li
+                  key={`${r.review_id}-${repeat ? "b" : "a"}`}
+                  aria-roledescription="slide"
+                  aria-label={`Review ${(i % reviews.length) + 1} of ${reviews.length}`}
+                  aria-hidden={repeat || undefined}
+                  className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
+                >
+                  <ReviewCard review={r} repeat={repeat} />
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
             <div className="flex gap-3">
-              <button type="button" className={control} onClick={() => step(-1)} disabled={edges.start} aria-label="Previous review">
+              <button type="button" className={control} onClick={() => step(-1)} aria-label="Previous review">
                 <ArrowIcon back />
               </button>
-              <button type="button" className={control} onClick={() => step(1)} disabled={edges.end} aria-label="Next review">
+              <button type="button" className={control} onClick={() => step(1)} aria-label="Next review">
                 <ArrowIcon />
               </button>
+              {count > 1 ? (
+                <button
+                  type="button"
+                  className={control}
+                  onClick={() => setPlaying((v) => !v)}
+                  aria-label={playing ? "Pause the reviews" : "Play the reviews"}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                    {playing ? <path d="M8 6h2.5v12H8zM13.5 6H16v12h-2.5z" /> : <path d="M9 6l9 6-9 6z" />}
+                  </svg>
+                </button>
+              ) : null}
             </div>
             <div className="flex flex-wrap gap-x-10 gap-y-4">
               {listing.mapsUri ? (
