@@ -6,6 +6,7 @@ import { images } from "@/content/images";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/how-we-work")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "How We Work: Getting Your Home Ready to Sell | K&K",

@@ -7,6 +7,7 @@ import { registrants } from "@/content/team";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Contact K&K Real Estate Team: Kevin, Levi & Kate",

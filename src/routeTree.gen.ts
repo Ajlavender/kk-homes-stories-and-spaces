@@ -19,6 +19,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PropertiesRouteImport } from './routes/properties'
 import { Route as RealEstateRouteImport } from './routes/real-estate'
 import { Route as SellingRouteImport } from './routes/selling'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as OurCommunityIndexRouteImport } from './routes/our-community.index'
 import { Route as OurCommunitySlugRouteImport } from './routes/our-community.$slug'
@@ -78,6 +79,11 @@ const SellingRoute = SellingRouteImport.update({
   path: '/selling',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsOfUseRoute = TermsOfUseRouteImport.update({
   id: '/terms-of-use',
   path: '/terms-of-use',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/properties': typeof PropertiesRoute
   '/real-estate': typeof RealEstateRoute
   '/selling': typeof SellingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/properties': typeof PropertiesRoute
   '/real-estate': typeof RealEstateRoute
   '/selling': typeof SellingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/properties': typeof PropertiesRoute
   '/real-estate': typeof RealEstateRoute
   '/selling': typeof SellingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/our-community/$slug': typeof OurCommunitySlugRoute
   '/real-talk/$slug': typeof RealTalkSlugRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/real-estate'
     | '/selling'
+    | '/sitemap.xml'
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/real-estate'
     | '/selling'
+    | '/sitemap.xml'
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/properties'
     | '/real-estate'
     | '/selling'
+    | '/sitemap.xml'
     | '/terms-of-use'
     | '/our-community/$slug'
     | '/real-talk/$slug'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   PropertiesRoute: typeof PropertiesRoute
   RealEstateRoute: typeof RealEstateRoute
   SellingRoute: typeof SellingRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfUseRoute: typeof TermsOfUseRoute
   OurCommunitySlugRoute: typeof OurCommunitySlugRoute
   RealTalkSlugRoute: typeof RealTalkSlugRoute
@@ -337,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms-of-use': {
       id: '/terms-of-use'
       path: '/terms-of-use'
@@ -407,6 +427,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropertiesRoute: PropertiesRoute,
   RealEstateRoute: RealEstateRoute,
   SellingRoute: SellingRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfUseRoute: TermsOfUseRoute,
   OurCommunitySlugRoute: OurCommunitySlugRoute,
   RealTalkSlugRoute: RealTalkSlugRoute,

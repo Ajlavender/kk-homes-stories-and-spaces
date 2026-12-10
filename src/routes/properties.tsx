@@ -6,6 +6,7 @@ import { registrants } from "@/content/team";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/properties")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Homes for Sale with Kevin Kingma & Levi Kap | K&K",

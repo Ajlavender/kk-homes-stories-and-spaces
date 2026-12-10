@@ -7,6 +7,7 @@
 - Final polish pass: motion, home page order, consistent section headings
 - Home opening: split sliding French-door reveal, with keyboard access and ordinary-scroll fallbacks
 - App-style phone experience (bottom bar, Home Screen install, iPhone safe areas), search wording pass on every page, service-area pages for Mount Brydges, Strathroy and London
+- Page list for search engines (sitemap) at the published address, linked from robots.txt
 
 ## Open (waiting on the owner)
 - Kate: photo, full name, bio — needs files/details from the team
@@ -17,7 +18,7 @@
 - Brokerage sign-off on wording and legal pages — needs their review
 - Owner email alerts for new inquiries — needs a verified email domain
 - HighLevel connection — needs account access
-- Sitemap and canonical addresses — needs the public site address (publish / domain)
+- Canonical addresses, and moving the page list to the final domain — needs the custom domain
 - Kate's private editing area — next build, on request
 - Full Google review list (all reviews, choose featured) — needs sign-in with the Google account that manages the listing
 - More local detail for each area page (neighbourhoods, recent work, local stories) — needs facts from the team

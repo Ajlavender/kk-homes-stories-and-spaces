@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 import { jsonLd, seo, teamLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/service-areas/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Service Areas: Mount Brydges, Strathroy, London & Middlesex | K&K",

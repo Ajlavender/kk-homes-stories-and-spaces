@@ -9,6 +9,7 @@ import { stories } from "@/content/stories";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/our-community/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Our Community: Golf Fore Mental Health & Fundraising | K&K",

@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms-of-use")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Terms of Use",

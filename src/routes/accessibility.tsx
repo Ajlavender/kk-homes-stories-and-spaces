@@ -6,6 +6,7 @@ import { registrants } from "@/content/team";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/accessibility")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Accessibility",

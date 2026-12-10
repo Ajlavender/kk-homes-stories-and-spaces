@@ -6,6 +6,7 @@ import { registrants } from "@/content/team";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy-policy")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Privacy Policy",

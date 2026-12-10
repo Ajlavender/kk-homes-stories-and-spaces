@@ -5,6 +5,7 @@ import { getStory } from "@/content/stories";
 import { jsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/our-community/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const story = getStory(params.slug, "community");
     if (!story) throw notFound();

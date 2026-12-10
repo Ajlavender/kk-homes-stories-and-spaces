@@ -6,6 +6,7 @@ import { Reviews, reviewsQuery } from "@/components/site/Reviews";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/selling")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Selling Your Home in Mount Brydges, Strathroy & London | K&K",

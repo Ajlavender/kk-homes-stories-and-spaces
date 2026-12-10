@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://kk-homes-stories-and-spaces.lovable.app/sitemap.xml

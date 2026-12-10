@@ -17,6 +17,7 @@ import { site } from "@/content/site";
 import { jsonLd, seo, teamLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/service-areas/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params, context }) => {
     const area = getArea(params.slug);
     if (!area) throw notFound();

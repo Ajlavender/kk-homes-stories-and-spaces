@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/real-estate")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Real Estate in Mount Brydges, Strathroy & London | K&K",

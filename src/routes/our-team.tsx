@@ -8,6 +8,7 @@ import { registrants, team } from "@/content/team";
 import { brokerageLd, jsonLd, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/our-team")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Our Team: Kevin Kingma, Levi Kap & Kate",

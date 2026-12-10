@@ -4,6 +4,7 @@ import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 
 // Called once a day by the site's own schedule. Only that schedule can call it.
 export const Route = createFileRoute("/api/public/jobs/refresh-google-reviews")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

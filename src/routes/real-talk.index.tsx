@@ -7,6 +7,7 @@ import { formatDate, stories, storyPath } from "@/content/stories";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/real-talk/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "Real Talk: Stories and Straight Answers",

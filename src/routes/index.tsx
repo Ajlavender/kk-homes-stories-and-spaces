@@ -27,6 +27,7 @@ import { AreaLinks } from "@/components/site/AreaLinks";
 import { jsonLd, seo, teamLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: seo({
       title: "K&K Real Estate Team | Mount Brydges, Strathroy & London, Ontario",
