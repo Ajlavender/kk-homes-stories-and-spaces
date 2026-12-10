@@ -5,7 +5,7 @@
 - Google reviews carousel on Home, Buying and Selling (five reviews Google shares publicly, refreshed daily)
 - Work videos on Home and How We Work
 - Final polish pass: motion, home page order, consistent section headings
-- Home opening: left-hinged door reveal, verified scrolling, keyboard access and ordinary-scroll fallbacks
+- Home opening: split sliding French-door reveal, with keyboard access and ordinary-scroll fallbacks
 - App-style phone experience (bottom bar, Home Screen install, iPhone safe areas), search wording pass on every page, service-area pages for Mount Brydges, Strathroy and London
 
 ## Open (waiting on the owner)

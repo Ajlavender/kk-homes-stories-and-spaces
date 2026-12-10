@@ -384,81 +384,82 @@
     animation-range: 0 100vh;
   }
 }
-/* Home opening: a scroll-controlled door, with ordinary sections as the default. */
+/* Home opening: two sliding French-door panels; ordinary sections by default. */
 :root {
   --door-edge: var(--silver-muted);
   --door-shade: color-mix(in oklch, var(--obsidian) 24%, transparent);
   --door-edge-light: color-mix(in oklch, var(--platinum) 45%, transparent);
-  --shadow-door: 0.75rem 0 2.5rem 0.5rem var(--door-shade);
-  --shadow-door-face: inset 1.5rem 0 3rem var(--door-shade);
-  --shadow-door-edge: inset 1px 0 var(--door-edge-light);
+  --shadow-door-left: 0.6rem 0 1.8rem var(--door-shade);
+  --shadow-door-right: -0.6rem 0 1.8rem var(--door-shade);
 }
 .door-reveal {
   --door: 0;
   position: relative;
 }
-.door-hold { display: none; }
+.door-sheet-right, .door-hold { display: none; }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) {
-  .door-reveal:not([data-flat]) { --door-run: 80svh; }
-  .door-reveal:not([data-flat]) .door-top-track {
+  .door-reveal[data-split]:not([data-flat]) {
+    --door-run: 80svh;
+    --door-slide: calc(var(--door) * var(--door) * (3 - 2 * var(--door)));
+  }
+  .door-reveal[data-split]:not([data-flat]) .door-top-track {
     position: absolute;
     inset: 0 0 auto;
     z-index: 2;
     height: calc(100svh + var(--door-run));
     pointer-events: none;
   }
-  .door-reveal:not([data-flat]) .door-stage {
+  .door-reveal[data-split]:not([data-flat]) .door-stage {
     position: sticky;
     top: 0;
     height: 100svh;
     overflow: clip;
-    perspective: max(1800px, 180vw);
-    perspective-origin: left center;
   }
-  .door-reveal:not([data-flat]) .door-sheet {
-    position: relative;
+  .door-reveal[data-split]:not([data-flat]) .door-sheet {
+    position: absolute;
+    inset: 0;
     height: 100%;
-    transform-origin: left center;
-    transform: rotateY(calc(var(--door) * -96deg));
-    backface-visibility: hidden;
+    clip-path: inset(0 50% 0 0);
+    transform: translate3d(calc(var(--door-slide) * -50%), 0, 0);
     pointer-events: auto;
     will-change: transform;
   }
-  .door-reveal:not([data-flat]) .door-sheet::before {
+  .door-reveal[data-split]:not([data-flat]) .door-sheet-right {
+    display: block;
+    clip-path: inset(0 0 0 50%);
+    transform: translate3d(calc(var(--door-slide) * 50%), 0, 0);
+    pointer-events: none;
+  }
+  .door-reveal[data-split]:not([data-flat]) .door-sheet::after {
     content: "";
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 6px;
+    inset: 0 50% 0 auto;
+    width: 3px;
     background: var(--door-edge);
-    box-shadow: var(--shadow-door), var(--shadow-door-edge);
-    opacity: min(1, calc(var(--door) * 4));
-    will-change: opacity;
-    z-index: 1;
+    box-shadow: var(--shadow-door-right), inset 1px 0 var(--door-edge-light);
+    opacity: min(1, calc(var(--door) * 6));
     pointer-events: none;
   }
-  .door-reveal:not([data-flat]) .door-sheet::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--door-shade);
-    box-shadow: var(--shadow-door-face);
-    opacity: calc(var(--door) * 0.7);
-    will-change: opacity;
-    pointer-events: none;
+  .door-reveal[data-split]:not([data-flat]) .door-sheet-right::after {
+    inset: 0 auto 0 50%;
+    box-shadow: var(--shadow-door-left), inset -1px 0 var(--door-edge-light);
   }
-  .door-reveal:not([data-flat])[data-open] .door-sheet {
+  .door-reveal[data-split]:not([data-flat])[data-open] .door-sheet {
     visibility: hidden;
     pointer-events: none;
   }
-  .door-reveal:not([data-flat]) .hero-drift { animation: none; }
-  .door-reveal:not([data-flat]) .door-under-track { position: relative; z-index: 1; }
-  .door-reveal:not([data-flat]) .door-under { position: sticky; top: 0; }
-  /* Content waiting behind the door must already be visible, not armed for a second reveal. */
-  .door-reveal:not([data-flat]) .door-under .reveal-armed { opacity: 1; transform: none; }
-  .door-reveal:not([data-flat]) .door-under .photo-frame { clip-path: none; }
-  .door-reveal:not([data-flat]) .door-under .photo-frame > img,
-  .door-reveal:not([data-flat]) .door-under .split-word > span { transform: none; }
-  .door-reveal:not([data-flat]) .door-hold { display: block; height: var(--door-run); }
+  /* Both halves must remain aligned rather than replaying arrival animations. */
+  .door-reveal[data-split]:not([data-flat]) .door-sheet .hero-rise,
+  .door-reveal[data-split]:not([data-flat]) .door-sheet .hero-settle,
+  .door-reveal[data-split]:not([data-flat]) .hero-drift { animation: none; }
+  .door-reveal[data-split]:not([data-flat]) .door-under-track { position: relative; z-index: 1; }
+  .door-reveal[data-split]:not([data-flat]) .door-under { position: sticky; top: 0; }
+  /* Content behind the panels is visible without a second reveal. */
+  .door-reveal[data-split]:not([data-flat]) .door-under .reveal-armed { opacity: 1; transform: none; }
+  .door-reveal[data-split]:not([data-flat]) .door-under .photo-frame { clip-path: none; }
+  .door-reveal[data-split]:not([data-flat]) .door-under .photo-frame > img,
+  .door-reveal[data-split]:not([data-flat]) .door-under .split-word > span { transform: none; }
+  .door-reveal[data-split]:not([data-flat]) .door-hold { display: block; height: var(--door-run); }
 }
 
 @keyframes menu-item {

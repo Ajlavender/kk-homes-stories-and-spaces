@@ -64,7 +64,7 @@ export function Reveal({
   );
 }
 
-/** The opening swings on a left-hand hinge; CSS enables pinning only when it fits. */
+/** Two sliding panels uncover the introduction; CSS pins only when the opening fits. */
 export function DoorReveal({
   top,
   under,
@@ -85,6 +85,14 @@ export function DoorReveal({
     const door = sheet.current;
     const next = beneath.current;
     if (!el || !spacer || !door || !next) return;
+    // The right panel is visual only: keep one heading and one set of accessible links.
+    const twin = door.cloneNode(true) as HTMLDivElement;
+    twin.classList.add("door-sheet-right");
+    twin.setAttribute("aria-hidden", "true");
+    twin.inert = true;
+    twin.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+    door.after(twin);
+    el.setAttribute("data-split", "");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
     const update = () => {
@@ -113,6 +121,8 @@ export function DoorReveal({
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", queue);
       motion.removeEventListener("change", queue);
+      twin.remove();
+      el.removeAttribute("data-split");
       door.inert = false;
       next.inert = false;
     };
